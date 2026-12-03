@@ -2605,6 +2605,72 @@ html[lang=en] .history-row>* {
   }
 }
 
+/* Homepage team: heading on the left, a small group photo on the right.
+   The photo is muted and kept small so the member cards stay the focus. */
+.team-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+  gap: 24px clamp(32px, 5vw, 72px);
+  align-items: end;
+  margin-bottom: 36px;
+}
+
+.team-intro h2 {
+  margin-bottom: 0;
+}
+
+.team-photo {
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 3px solid var(--color-white);
+  box-shadow: 0 4px 16px rgba(15, 52, 42, 0.1);
+  transform: rotate(1.2deg);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.team-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: saturate(0.7);
+  transition: filter 0.4s ease, transform 0.6s ease;
+}
+
+.team-photo:hover {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+
+.team-photo:hover img {
+  filter: saturate(1);
+  transform: scale(1.04);
+}
+
+@media (max-width: 750px) {
+  .team-intro {
+    grid-template-columns: 1fr;
+    margin-bottom: 24px;
+  }
+  .team-photo {
+    max-width: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-photo,
+  .team-photo img {
+    transition: none;
+  }
+  .team-photo:hover,
+  .team-photo:hover img {
+    transform: none;
+  }
+}
+
 /* 13. Quote --------------------------------------------------------------- */
 
 .quote {
