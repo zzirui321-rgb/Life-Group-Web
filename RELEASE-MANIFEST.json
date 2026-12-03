@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "baseCommit": "0164ebb903cb7c4ebcfb7edac7802000d3b2f506",
+  "baseCommit": "016936425ade7f1fa4aa27b3447201cf812b4f96",
   "source": "Life-Group-Web main",
   "scope": "Published website files in the repository root. Delivery documents, scripts and Git metadata are outside this manifest.",
   "files": [
@@ -146,8 +146,8 @@
     },
     {
       "path": "en/research.html",
-      "bytes": 18888,
-      "sha256": "301dda57ce28d5dfd694c3b97b46c271b0240b92cfc1997386359930bd251ea8"
+      "bytes": 19342,
+      "sha256": "7fe9227c6b578a2291e8158edd74c641b68b93fcb3ff9b525eebe3505e9125bd"
     },
     {
       "path": "favicon-32.png",
@@ -471,8 +471,8 @@
     },
     {
       "path": "publications.css",
-      "bytes": 1235,
-      "sha256": "5f9f6b195125f88d1e846f77165a5f1ecebaf2bafc8a0a5a0b11fc613f5a35e7"
+      "bytes": 1935,
+      "sha256": "f0474d3f003152f82d301afb75ad16fd1b540579c015e7ac5a00957ea4cbdfb7"
     },
     {
       "path": "publications.html",
@@ -486,8 +486,8 @@
     },
     {
       "path": "research.html",
-      "bytes": 17263,
-      "sha256": "e0aa322544dd1b5643280ccabeede7a43cdb534d74aa00ccceeed1d2c008542a"
+      "bytes": 17680,
+      "sha256": "c6a348c0683f3c121ca5cbf5f8af216e6add6c40f0a3a8ebaa54bd40d303a56b"
     },
     {
       "path": "robots.txt",
@@ -496,8 +496,8 @@
     },
     {
       "path": "site.css",
-      "bytes": 113148,
-      "sha256": "c1ea5c9a84f89efe4073806d03bfad8909308b4e6248f34faa061a2fdd089c70"
+      "bytes": 114914,
+      "sha256": "ce8aa4e79da7fd4c164bbce51ee67e5f37fbc51660cab2b078036c7afadd30a3"
     },
     {
       "path": "site.webmanifest",
@@ -507,7 +507,7 @@
     {
       "path": "sitemap.xml",
       "bytes": 4272,
-      "sha256": "96898aab101d97961ffd9110295f5d4b605f21016188f82a8060f63839e63b77"
+      "sha256": "8c3f5cbe9b35be370f9fee92ab8b6c22def2e36a80fde6755233308f83d8c8d9"
     },
     {
       "path": "soliton-model.js",

@@ -1296,13 +1296,96 @@ html[lang=en] .hero-bottom p {
 
 .research-intro {
   background: var(--color-surface);
+  padding-block: 56px 48px;
 }
 
 .research-intro h1 {
   color: var(--color-ink);
   letter-spacing: -2px;
-  margin: 30px 0;
-  font: clamp(43px,6vw,76px)/1.2 "Source Serif 4",Georgia,Microsoft YaHei,serif;
+  margin: 18px 0;
+  font: clamp(40px,5vw,62px)/1.2 "Source Serif 4",Georgia,Microsoft YaHei,serif;
+}
+
+/* Research page: an "on this page" guide in the header's right column */
+.intro-toc p {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  color: var(--color-rose);
+}
+
+.intro-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: intro-toc;
+}
+
+.intro-toc li {
+  counter-increment: intro-toc;
+  border-top: 1px solid var(--color-line);
+}
+
+.intro-toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 4px;
+  font-size: 15px;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: color 0.18s ease, padding-left 0.18s ease;
+}
+
+.intro-toc a::before {
+  content: counter(intro-toc, decimal-leading-zero);
+  font: italic 14px var(--font-serif);
+  color: var(--color-sage);
+}
+
+.intro-toc a:hover {
+  color: var(--color-accent-bright);
+  padding-left: 10px;
+}
+
+@media (min-width: 1000px) {
+  .research-intro:has(.intro-toc) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+    column-gap: clamp(40px, 6vw, 96px);
+  }
+  .research-intro:has(.intro-toc) > :not(.intro-toc) {
+    grid-column: 1;
+  }
+  .research-intro .intro-toc {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+  }
+}
+
+@media (max-width: 999px) {
+  .intro-toc {
+    margin-top: 26px;
+  }
+  .intro-toc ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+  .intro-toc a {
+    min-height: 44px;
+    align-items: center;
+    padding-block: 8px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-toc a {
+    transition: none;
+  }
 }
 
 .research-intro h1 em {
@@ -1339,7 +1422,7 @@ html[lang=en] .hero-bottom p {
 }
 
 html[lang=en] .research-intro h1 {
-  font-size: clamp(36px,5vw,70px);
+  font-size: clamp(34px,4.6vw,58px);
   letter-spacing: -1px;
 }
 
@@ -1348,8 +1431,15 @@ html[lang=en] .research-intro h1 {
     grid-template-columns: 1fr;
     gap: 28px;
   }
+  .research-intro {
+    padding-block: 36px 32px;
+  }
+  .research-intro h1 {
+    margin: 12px 0;
+  }
   .research-intro .intro {
     font-size: 17px;
+    margin-top: 14px;
   }
   /* Homepage: tighter cards so the three directions fit in about one screen */
   .home-main .research-grid {

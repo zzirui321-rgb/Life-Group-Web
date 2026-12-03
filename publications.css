@@ -28,6 +28,20 @@
 .publication-filters button { cursor: pointer; }
 .publication-filters output { grid-column: 1 / -1; font-size: 13px; color: var(--color-text-muted); }
 main :is(.publication-filters, .section, .paper, .archive-year, li, .text-link)[hidden] { display: none; }
+/* Wide screens: title on the left, notes and links on the right, so the
+   filters sit inside the first screen */
+@media (min-width: 1000px) {
+  .research-intro:has(.publication-filters) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(40px, 6vw, 96px);
+    align-items: end;
+  }
+  .research-intro:has(.publication-filters) > * { grid-column: 1 / -1; }
+  .research-intro:has(.publication-filters) > h1 { grid-column: 1; grid-row: 2 / span 3; margin-bottom: 0; }
+  .research-intro:has(.publication-filters) > :is(p, .link-row) { grid-column: 2; margin-block: 0 8px; }
+  .research-intro:has(.publication-filters) > .link-row { margin-bottom: 0; }
+}
 @media (max-width: 760px) {
   .publication-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .publication-filters label:first-child { grid-column: 1 / -1; }
