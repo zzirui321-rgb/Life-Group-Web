@@ -71,6 +71,9 @@
     backToTop.innerHTML = '↑';
     document.body.appendChild(backToTop);
   }
+  // Reading-progress ring around the arrow
+  backToTop.insertAdjacentHTML('afterbegin', '<svg class="back-to-top-ring" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="19.5"/><circle class="back-to-top-progress" cx="22" cy="22" r="19.5" pathLength="100"/></svg>');
+  const ringProgress = backToTop.querySelector('.back-to-top-progress');
 
   backToTop.addEventListener('click', (e) => {
     e.preventDefault();
@@ -120,6 +123,9 @@
     // Back to top visibility
     if (backToTop) {
       backToTop.classList.toggle('is-visible', scrollY > 380);
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const read = scrollable > 0 ? Math.min(1, scrollY / scrollable) : 1;
+      ringProgress.style.strokeDashoffset = (100 - read * 100).toFixed(1);
     }
 
     // TOC Active state
@@ -174,12 +180,64 @@
 })();
 
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // Section headings and research cards start hidden only once this script runs (see site.css 24).
+  document.documentElement.classList.add('motion-ready');
+
+  // Count numbers up from zero the first time they come into view.
+  const counters = new Map();
+  for (const el of document.querySelectorAll('.member-work-link, .publication-filters output')) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode()) && !/\d/.test(node.data));
+    const match = node && node.data.match(/\d+/);
+    if (!match || Number(match[0]) < 2) continue;
+    const original = node.data;
+    const live = el.getAttribute('aria-live');
+    if (live) el.setAttribute('aria-live', 'off');
+    else el.setAttribute('aria-label', el.textContent.trim());
+    node.data = original.replace(match[0], '0');
+    counters.set(el, { node, original, match, live });
+  }
+  const finishCount = (el, write) => {
+    const c = counters.get(el);
+    if (!c) return;
+    counters.delete(el);
+    if (write && c.node.isConnected) c.node.data = c.original;
+    if (c.live) el.setAttribute('aria-live', c.live);
+    else el.removeAttribute('aria-label');
+  };
+  const countUp = el => {
+    const c = counters.get(el);
+    if (!c) return;
+    const to = Number(c.match[0]);
+    const start = performance.now();
+    let shown = c.node.data;
+    const step = now => {
+      // Stop if something else (e.g. the publication filter) has rewritten the text.
+      if (!c.node.isConnected || c.node.data !== shown) return finishCount(el, false);
+      const k = Math.min(1, (now - start) / 800);
+      if (k === 1) return finishCount(el, true);
+      shown = c.node.data = c.original.replace(c.match[0], String(Math.round(to * (1 - (1 - k) ** 3))));
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const counterObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      counterObserver.unobserve(entry.target);
+      countUp(entry.target);
+    }
+  }, { threshold: 0.6 });
+  counters.forEach((_, el) => counterObserver.observe(el));
+  window.addEventListener('beforeprint', () => [...counters.keys()].forEach(el => finishCount(el, true)));
+
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.classList.add('section-enter');
       observer.unobserve(entry.target);
     }
-  });
-  document.querySelectorAll('main section.section').forEach(section => observer.observe(section));
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('main section.section, .research-grid').forEach(section => observer.observe(section));
 }

@@ -63,3 +63,23 @@
   }
   mount().catch(() => {});
 })();
+
+// A few faint "free electrons" drifting slowly across the hero background.
+(() => {
+  const hero = document.querySelector('.hero');
+  if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const layer = document.createElement('div');
+  layer.className = 'hero-electrons';
+  layer.setAttribute('aria-hidden', 'true');
+  const count = hero.clientWidth < 700 ? 5 : 9;
+  const width = window.innerWidth + 40;
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement('i');
+    const seconds = width / (18 + Math.random() * 14);
+    dot.style.top = (8 + Math.random() * 84).toFixed(1) + '%';
+    dot.style.animationDuration = seconds.toFixed(1) + 's';
+    dot.style.animationDelay = (-Math.random() * seconds).toFixed(1) + 's';
+    layer.append(dot);
+  }
+  hero.prepend(layer);
+})();

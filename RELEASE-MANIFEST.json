@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "baseCommit": "4b227c495300312141bf25828a467cd4bf91c0d1",
+  "baseCommit": "77514a015c708ac335fcf76837bd34e4f27655bf",
   "source": "Life-Group-Web main",
   "scope": "Published website files in the repository root. Delivery documents, scripts and Git metadata are outside this manifest.",
   "files": [
@@ -61,8 +61,8 @@
     },
     {
       "path": "en/index.html",
-      "bytes": 30222,
-      "sha256": "0091beef8e3fc3b13df390abcf987c44b6963224dd0c47c6cd621447f5c5b69f"
+      "bytes": 35751,
+      "sha256": "2cd32af2724817736064072d71141493ddf2ffa6b92f17c38ed768f13f9d13bc"
     },
     {
       "path": "en/interests.html",
@@ -181,13 +181,13 @@
     },
     {
       "path": "header-motion.js",
-      "bytes": 6909,
-      "sha256": "9bb2c1156dd2162db29379321550a8ba31a720b20aa709b336994581cd95a2d7"
+      "bytes": 9837,
+      "sha256": "016c03925ee0afa1fd080391c9c31bd5bb9acbafc3172069263197cfe08b2f09"
     },
     {
       "path": "hero-sidebands.js",
-      "bytes": 3395,
-      "sha256": "763790ee14cf61b1c4852758aa1ee9a51324facfe6d1e3dbe3d877e1ecf36612"
+      "bytes": 4217,
+      "sha256": "3db42bcfe6bc601fdc7aa90caf2279b949118802738d12c0d5bd78bb45ca95fb"
     },
     {
       "path": "icon-192.png",
@@ -376,8 +376,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 28203,
-      "sha256": "c64a9dcbd698165df0b94db23110b0601ce79e76767ab025c74e71c9a6825f56"
+      "bytes": 33732,
+      "sha256": "98bfb39e058327367a525ec6e44d3a99a5a599b752917d6644b2421d056a6ef3"
     },
     {
       "path": "interests.html",
@@ -496,8 +496,8 @@
     },
     {
       "path": "site.css",
-      "bytes": 118916,
-      "sha256": "c731cfb8bd4012a0e6d723b6362f7c9b32327c6a43cb29e3499404888496dbb4"
+      "bytes": 129258,
+      "sha256": "011ad59ef2b4ef8cef5f625302e0374c94ebc4cd7167cf06dedfa4963daafba0"
     },
     {
       "path": "site.webmanifest",
