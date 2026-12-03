@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "baseCommit": "016936425ade7f1fa4aa27b3447201cf812b4f96",
+  "baseCommit": "630a1581d65e5a664a5ca25b66902f669d8ee95b",
   "source": "Life-Group-Web main",
   "scope": "Published website files in the repository root. Delivery documents, scripts and Git metadata are outside this manifest.",
   "files": [
@@ -61,8 +61,8 @@
     },
     {
       "path": "en/index.html",
-      "bytes": 29226,
-      "sha256": "edabecda1225f9b7501555d88466b261e7e92b0479ad00505283d6f8c3d552d8"
+      "bytes": 30044,
+      "sha256": "444c77f3fc8fb67b4c27cf1ae24ff84fa16b45adeeecc76744920655367b5e93"
     },
     {
       "path": "en/interests.html",
@@ -376,8 +376,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 27264,
-      "sha256": "d10d2f0471cf87fc22e21589e35409b3172a2d8819ccf168fc76743bf213bdfb"
+      "bytes": 28017,
+      "sha256": "9a842b81cee067d40976ce145621d6255a256b45815c885f8007e4719df776a5"
     },
     {
       "path": "interests.html",
@@ -496,8 +496,8 @@
     },
     {
       "path": "site.css",
-      "bytes": 114914,
-      "sha256": "ce8aa4e79da7fd4c164bbce51ee67e5f37fbc51660cab2b078036c7afadd30a3"
+      "bytes": 117381,
+      "sha256": "41653cf0ad6436943f29a6765c389fc425b58f5fb8a44b9ac37a131e2e0637a7"
     },
     {
       "path": "site.webmanifest",
