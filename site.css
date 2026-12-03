@@ -1338,6 +1338,26 @@ html[lang=en] .research-intro h1 {
   .research-intro .intro {
     font-size: 17px;
   }
+  /* Homepage: tighter cards so the three directions fit in about one screen */
+  .home-main .research-grid {
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .home-main .research-grid article {
+    padding: 18px 18px 20px;
+  }
+  .home-main .research-grid article > span {
+    font-size: 20px;
+    margin-bottom: 0;
+  }
+  .home-main .research-grid h3 {
+    font-size: 19px;
+    margin: 4px 0 8px;
+  }
+  .home-main .research-grid p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1493,6 +1513,55 @@ html[lang=en] .work-entry {
   }
   .paper h3 {
     font-size: 22px;
+  }
+}
+
+/* Homepage recent papers: the four newest, as a compact list (date, venue,
+   title, one line of authors, one-line summary). Member notes are shown in
+   full on publications.html. */
+.home-main .paper {
+  padding: 16px 20px;
+  gap: 24px;
+}
+
+.home-main .paper h3 {
+  font-size: 20px;
+  margin: 2px 0 4px;
+}
+
+.home-main .paper h3 + p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+
+.home-main .paper .contribution {
+  display: none;
+}
+
+.home-main .paper .paper-summary {
+  margin-top: 8px;
+  padding-top: 8px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.home-main .paper .badge {
+  margin-top: 6px;
+}
+
+@media (max-width:750px) {
+  .home-main .paper {
+    padding: 14px 4px;
+    gap: 4px;
+  }
+  .home-main .paper h3 {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  .home-main .paper .badge {
+    margin-top: 0;
   }
 }
 
@@ -1798,6 +1867,30 @@ html[lang=en] .news-entry h3 {
   html[lang=en] .news-all {
     white-space: normal;
     max-width: 90px;
+  }
+}
+
+/* Homepage on phones: shorter news cards; the full text is one tap away */
+@media (max-width:750px) {
+  .news-home .news-selection {
+    gap: 8px;
+  }
+  .news-home .news-card {
+    gap: 10px;
+    padding: 18px 0;
+  }
+  .news-home .news-card.news-feature {
+    padding: 20px;
+  }
+  .news-home .news-card h3 {
+    font-size: 20px;
+  }
+  .news-home .news-card p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    line-height: 1.75;
   }
 }
 
@@ -2252,6 +2345,71 @@ html[lang=en] .history-row>* {
   .avatar {
     transition: none;
     animation: none;
+  }
+}
+
+/* Homepage: two-column career timeline; all six members in one row from 1360px */
+@media (min-width: 1001px) {
+  .home-main .timeline {
+    columns: 2;
+    column-gap: 40px;
+  }
+  .home-main .timeline li {
+    break-inside: avoid;
+    grid-template-columns: 125px 1fr;
+    padding: 10px 0;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .home-main .people-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .home-main .people-grid .person {
+    padding: 20px 10px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .home-main .people-grid .person > a:first-child {
+    align-self: stretch;
+  }
+  .home-main .people-grid .avatar {
+    width: min(100%, 120px);
+    margin-bottom: 10px;
+  }
+  .home-main .people-grid .person h3 {
+    font-size: 19px;
+    margin-top: 4px;
+  }
+  .home-main .people-grid .person .role {
+    margin: 2px 0 8px;
+  }
+  .home-main .people-grid .member-work-link {
+    margin-top: auto;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .home-main .people-grid .person p:last-of-type {
+    margin-bottom: 10px;
+  }
+  html[lang=en] .home-main .people-grid .member-work-link {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+}
+
+@media (max-width:750px) {
+  .home-main .timeline {
+    margin-top: 20px;
+  }
+  .home-main .timeline li {
+    grid-template-columns: 8.6em 1fr;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 13px;
   }
 }
 
