@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "baseCommit": "849f9cd0a227d6ebd25f7d860e21d80acf0faa9d",
+  "baseCommit": "0164ebb903cb7c4ebcfb7edac7802000d3b2f506",
   "source": "Life-Group-Web main",
   "scope": "Published website files in the repository root. Delivery documents, scripts and Git metadata are outside this manifest.",
   "files": [
@@ -181,8 +181,8 @@
     },
     {
       "path": "header-motion.js",
-      "bytes": 6002,
-      "sha256": "29f2d0cf47d48f90ce7e0f2aab9ae99aca2e557f5f0f456931b3e1b788fa428d"
+      "bytes": 6909,
+      "sha256": "9bb2c1156dd2162db29379321550a8ba31a720b20aa709b336994581cd95a2d7"
     },
     {
       "path": "hero-sidebands.js",
@@ -496,8 +496,8 @@
     },
     {
       "path": "site.css",
-      "bytes": 112847,
-      "sha256": "dd41caef0b8563d1e1b6e4dd92e618286bf53e81350be364bbca5de5bf9beb44"
+      "bytes": 113148,
+      "sha256": "c1ea5c9a84f89efe4073806d03bfad8909308b4e6248f34faa061a2fdd089c70"
     },
     {
       "path": "site.webmanifest",

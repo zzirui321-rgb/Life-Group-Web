@@ -89,6 +89,11 @@
   let pending = false;
   const indexLinks = [...document.querySelectorAll('.page-index a[href^="#"]')];
   const pageIndexNav = document.querySelector('.page-index nav');
+  const pageIndex = document.querySelector('.page-index');
+  // Below 1680px the index is a second sticky bar: tuck it away while reading
+  // downwards and bring it back on any upward scroll, near the top, or on focus.
+  const indexIsBar = window.matchMedia('(max-width: 1679px)');
+  let lastY = window.scrollY;
 
   const update = () => {
     const scrollY = window.scrollY;
@@ -98,6 +103,19 @@
     header.style.setProperty('--header-alpha', String(0.98 - progress * 0.24));
     const compact = scrollY > (header.classList.contains('is-scrolled') ? 8 : 80);
     header.classList.toggle('is-scrolled', compact);
+
+    // Tuck the index bar
+    if (pageIndex) {
+      const delta = scrollY - lastY;
+      if (!indexIsBar.matches || scrollY < 240 || pageIndex.querySelector(':focus-visible')) {
+        pageIndex.classList.remove('is-tucked');
+      } else if (delta > 6) {
+        pageIndex.classList.add('is-tucked');
+      } else if (delta < -6) {
+        pageIndex.classList.remove('is-tucked');
+      }
+      if (Math.abs(delta) > 6) lastY = scrollY;
+    }
 
     // Back to top visibility
     if (backToTop) {
@@ -145,6 +163,9 @@
     document.documentElement.style.setProperty('--site-header-height', `${header.offsetHeight}px`);
   };
 
+  pageIndex?.addEventListener('focusin', () => {
+    if (pageIndex.querySelector(':focus-visible')) pageIndex.classList.remove('is-tucked');
+  });
   new ResizeObserver(measure).observe(header);
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('pageshow', update);

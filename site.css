@@ -1054,6 +1054,18 @@ html[lang=en] .brand-caption small {
   }
 }
 
+@media (max-width: 1679px) {
+  /* header-motion.js adds .is-tucked while the reader scrolls down */
+  .page-index {
+    transition: transform 0.28s ease, opacity 0.2s ease;
+  }
+  .page-index.is-tucked {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
 @media (max-width:1050px) {
   .page-index p {
     width: 100%;
@@ -1082,6 +1094,7 @@ html[lang=en] .brand-caption small {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .page-index,
   .page-index a {
     transition: none;
     animation: none;
