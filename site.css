@@ -3865,3 +3865,59 @@ img.img-cutout { background: transparent; border: 0; box-shadow: none; padding: 
   .research-grid article:hover, .people-grid .person:hover,
   .people-grid .person:hover .avatar { transform: none; }
 }
+
+/* 25. Touch targets --------------------------------------------------------
+   On phones and touch screens every standalone link or control gets a tap
+   area of at least 44px. Text links keep their look: an invisible ::after
+   enlarges the area they respond to. Links inside running text (author
+   names, phone numbers) are left as they are. */
+
+@media (max-width: 768px), (pointer: coarse) {
+  :is(.text-link, .news-read, .news-actions a, .news-all, .contact-email,
+      .member-work-link, .history-name a, .footer a, figcaption a,
+      .hero-bottom a, .paper-arrow, .page-index a):not(.ai4s-banner .text-link):not(.ai4s-research-entry .text-link) {
+    position: relative;
+  }
+  :is(.text-link, .news-read, .news-actions a, .news-all, .contact-email,
+      .member-work-link, .history-name a, .footer a, figcaption a,
+      .hero-bottom a, .paper-arrow):not(.ai4s-banner .text-link):not(.ai4s-research-entry .text-link)::after {
+    content: "";
+    position: absolute;
+    inset: -12px -6px;
+  }
+  .footer a::after {
+    inset: -14px -6px;
+  }
+  /* The index bar scrolls sideways and clips overflow, so stay inside its padding */
+  .page-index a::after {
+    content: "";
+    position: absolute;
+    inset: -7px 0;
+  }
+  .header .language-switch,
+  .header .nav-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .ifig-chip,
+  .news-filter button,
+  .ai-topic-index a,
+  .archive-year summary,
+  .details summary {
+    min-height: 44px;
+  }
+  .news-original summary {
+    padding-block: 12px;
+  }
+  /* Source and DOI links under each story: whole words, wrapped as a group */
+  .news-actions {
+    flex-wrap: wrap;
+    gap: 22px 24px;
+  }
+  .news-actions a {
+    white-space: nowrap;
+  }
+  .ifig-slider input[type=range] {
+    height: 44px;
+  }
+}

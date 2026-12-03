@@ -16,7 +16,7 @@
 .publication-filters :is(input, select, button) {
   box-sizing: border-box;
   min-width: 0;
-  min-height: 42px;
+  min-height: 44px;
   border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-sm);
   background: var(--color-white);
