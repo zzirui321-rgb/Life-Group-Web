@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-03",
-  "baseCommit": "77514a015c708ac335fcf76837bd34e4f27655bf",
+  "date": "2026-12-04",
+  "baseCommit": "da05acd0417b8eb1d5d1ae96ad152d43fbfae587",
   "source": "Life-Group-Web main",
   "scope": "Published website files in the repository root. Delivery documents, scripts and Git metadata are outside this manifest.",
   "files": [
@@ -61,13 +61,13 @@
     },
     {
       "path": "en/index.html",
-      "bytes": 35751,
-      "sha256": "2cd32af2724817736064072d71141493ddf2ffa6b92f17c38ed768f13f9d13bc"
+      "bytes": 35903,
+      "sha256": "da21ca7b54611954bf5fb2010904b6bbfdaaab92ac25f6bf88b347a753512ec7"
     },
     {
       "path": "en/interests.html",
-      "bytes": 9872,
-      "sha256": "391b41ae8aa59ed36fdf3a8ea095d28eed0a4099b3f5ceea9d9c48f35d105f44"
+      "bytes": 10136,
+      "sha256": "8140e4bbc714dcda40c270363123f07163f62d5b6fe7c84a336b3fb4923fd62c"
     },
     {
       "path": "en/members/chaoran-ji.html",
@@ -111,8 +111,8 @@
     },
     {
       "path": "en/members/yiming-pan.html",
-      "bytes": 38348,
-      "sha256": "8f91186dc250ea188e3673cb55eb95dbf8d0aaa4190751d4357588cbacf36748"
+      "bytes": 39049,
+      "sha256": "21553fcbc6b378032073d2e9ec083f25fd8d9b96384d5e8964a45d741544d837"
     },
     {
       "path": "en/members/yuheng-song.html",
@@ -141,8 +141,8 @@
     },
     {
       "path": "en/publications.html",
-      "bytes": 44394,
-      "sha256": "5fdffbb56667a8777e1ed7a7129ce9f66233dfc301a2087350338a6f82e51c1d"
+      "bytes": 45103,
+      "sha256": "3bec56c38200f1d9d4c5c6a033ebd35b9381b7c6fcfa6643317e9b720e0599d0"
     },
     {
       "path": "en/research.html",
@@ -290,6 +290,16 @@
       "sha256": "352a538d51c4eaa4b7aae3c3b7ebf5b0e78d34688d91a98fe28101107afc9e9e"
     },
     {
+      "path": "images/group-hotpot-wide.webp",
+      "bytes": 65594,
+      "sha256": "07807a8cfdf612168218b48e272df060c98141e2dc57bbae70987acd4e1370a6"
+    },
+    {
+      "path": "images/group-hotpot.webp",
+      "bytes": 166324,
+      "sha256": "7338ea253be4d49348e4476b5a41ee7fce4eb009e1dc20187653138dd4cd402b"
+    },
+    {
       "path": "images/k-gap-features.webp",
       "bytes": 60296,
       "sha256": "e8ccb8c8ffb50a9332613395306b144a5e85bb8d5fe4a2b2a2abea2aacaa33db"
@@ -376,13 +386,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 33732,
-      "sha256": "98bfb39e058327367a525ec6e44d3a99a5a599b752917d6644b2421d056a6ef3"
+      "bytes": 33866,
+      "sha256": "60bf5f8e5a6f366fe4c77abff30eb6a1829af8dcd51ffbcb85ad815098c6a781"
     },
     {
       "path": "interests.html",
-      "bytes": 9590,
-      "sha256": "4069c3e619a42082884c6d17b58a8f50bbfb64d3a665d266e875195116f501b6"
+      "bytes": 9866,
+      "sha256": "067180656e6a7618a83d8b0e1c46b799455a58d7a6918c3ab1ec78192688916b"
     },
     {
       "path": "language.js",
@@ -431,8 +441,8 @@
     },
     {
       "path": "members/yiming-pan.html",
-      "bytes": 36028,
-      "sha256": "be57333e2436ccb5125e643e557d2dec35e94b67b380af0521c9e66434196759"
+      "bytes": 36670,
+      "sha256": "d6a606bc55bd5a1cb5578b470a6ade26b4094e139aca1cb77073123948228cde"
     },
     {
       "path": "members/yuheng-song.html",
@@ -476,8 +486,8 @@
     },
     {
       "path": "publications.html",
-      "bytes": 43176,
-      "sha256": "43113afc7fe413e66d42ac3a4d54f1e9ddb962ea88e1219ec24ef6b5a2334056"
+      "bytes": 43826,
+      "sha256": "0ce8c356f209bbdb3f0be52b0ab3899fd34b2639e6d5c55d6feb9a33bdbe059f"
     },
     {
       "path": "publications.js",
@@ -507,7 +517,7 @@
     {
       "path": "sitemap.xml",
       "bytes": 4272,
-      "sha256": "8c3f5cbe9b35be370f9fee92ab8b6c22def2e36a80fde6755233308f83d8c8d9"
+      "sha256": "f696e4e2b2223ea6f25e70d9c2cb2f961c68015fc4b18ad98abcca569b963d7e"
     },
     {
       "path": "soliton-model.js",

@@ -1,11 +1,11 @@
 {
-  "verifiedAt": "2026-12-03T07:37:57.191Z",
+  "verifiedAt": "2026-12-04T13:37:30.957Z",
   "branch": "main",
   "checks": [
     {
       "name": "website-manifest",
       "passed": true,
-      "files": 102
+      "files": 104
     },
     {
       "name": "excluded-private-and-temporary-files",
@@ -24,7 +24,7 @@
     {
       "name": "check-associations.cjs",
       "passed": true,
-      "output": "PASS: bilingual Jinze 2 published + 2 preprints; global associations match; Pan 54 + 19; banners linked once."
+      "output": "PASS: bilingual Jinze 2 published + 2 preprints; global associations match; Pan 54 + 20; banners linked once."
     },
     {
       "name": "check-soliton.cjs",

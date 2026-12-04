@@ -1,5 +1,12 @@
 # LiFE 官网改动日志
 
+## 2026 年 12 月 4 日 · 新合影与论文更新
+
+- 新增 2026 年 12 月课题组火锅聚餐合影：images/group-hotpot.webp（1600×1200，162 KB，原图 2000×1500）用于兴趣延伸页“课题组合影”，排在最前；images/group-hotpot-wide.webp（960×540 的 16:9 裁切，64 KB）替换首页团队区小合影。原 group-gathering.webp 保留在合影墙中。中英文同步。
+- 新增预印本 arXiv:2611.32156（2026.11.24）Toward light-controlled transverse Wigner ordering in attosecond electron beams（Yiming Pan, Jiapeng Yang, Hao Geng）：论文页预印本列表、潘义明个人页（预印本 19→20，参与成果 73→74）、中英文首页近期论文（加在最前，移出 Laser & Photonics Reviews e71754 以保持 4 篇）。Jiapeng Yang 已转组，按惯例不加粗、不列在组成员参与。
+- 按 arXiv 页面核对了论文页现有 19 篇预印本，截至 2026 年 12 月 4 日均无期刊发表信息，预印本说明日期随之更新。arXiv 上同名作者的 2610.30930（Chiroptical Valleytronic in SnSe）作者列表中除 Yiming Pan 外没有本组成员，无法确认是否为同一人，暂未收录。
+- scripts/check-associations.cjs 的潘义明成果数相应改为 74（54 + 20）。
+
 ## 2026 年 12 月 3 日 · 首页与交互优化（未发布）
 
 ### 首页精简
