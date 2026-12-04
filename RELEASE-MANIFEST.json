@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "baseCommit": "da05acd0417b8eb1d5d1ae96ad152d43fbfae587",
+  "baseCommit": "7e7aac0f6cec19b99974225a36436cfc736a7770",
   "source": "Life-Group-Web main",
   "scope": "Published website files in the repository root. Delivery documents, scripts and Git metadata are outside this manifest.",
   "files": [
@@ -66,8 +66,8 @@
     },
     {
       "path": "en/interests.html",
-      "bytes": 10136,
-      "sha256": "8140e4bbc714dcda40c270363123f07163f62d5b6fe7c84a336b3fb4923fd62c"
+      "bytes": 10157,
+      "sha256": "d2d722b21977065ceeb4b56c1e51e4cd9030ad7832c6ebc811ecf17f74bf6a91"
     },
     {
       "path": "en/members/chaoran-ji.html",
@@ -391,8 +391,8 @@
     },
     {
       "path": "interests.html",
-      "bytes": 9866,
-      "sha256": "067180656e6a7618a83d8b0e1c46b799455a58d7a6918c3ab1ec78192688916b"
+      "bytes": 9892,
+      "sha256": "f5ca579852739bfb98478422779a125f399f11f9f5bbab9c7a0070e985d4e0a2"
     },
     {
       "path": "language.js",
