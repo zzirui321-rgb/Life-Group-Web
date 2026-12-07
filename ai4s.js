@@ -1,59 +1,137 @@
+/* FIG. 02 on the AI4S page: exact DMD run on synthetic lattice data.
+   The numbers come from ai4s-dmd-data.js (scripts/make-dmd-data.py):
+   for every snapshot count m the three DMD modes were computed with numpy. */
 (() => {
-  const explorer = document.querySelector('[data-mode-explorer]');
-  if (!explorer) return;
+  const fig = document.querySelector('[data-dmd-live]');
+  const D = window.DMD_DATA;
+  if (!fig || !D) return;
   const en = document.documentElement.lang.startsWith('en');
-  const copy = {"zh":{"titles":["它以什么节奏振荡？","它会变强，还是逐渐消失？","它在空间中是什么样子？","它在这段数据中有多显著？"],"texts":["同一个信号里可以叠加快慢不同的振荡。模态频率把这些节奏分开，帮助我们连接动力学与能带色散。","有些模式被放大，有些随时间衰减。增长率或衰减率描述这个趋势；它与振荡频率是不同的信息。","模态不仅有频率，也有空间分布。它可能集中在局部，也可能延展到整个系统；图中画出两种示意形状。","重构时，各模态以不同系数叠加。权重反映给定数据和模态归一化下的贡献大小，不等同于普适的重要性排名。"],"labels":["频率","增长 / 衰减","空间形状","权重"]},"en":{"titles":["How fast does it oscillate?","Does it grow or fade away?","What does it look like in space?","How much does it contribute to these data?"],"texts":["A signal can combine slow and fast oscillations. Modal frequencies separate these rhythms and help connect dynamics to band dispersion.","Some modes are amplified while others decay. A growth or decay rate describes this trend; it carries different information from an oscillation frequency.","A mode has a spatial distribution as well as a frequency. It may be localized or extended; the diagram shows two illustrative profiles.","Reconstruction combines modes with different coefficients. Weights describe their contribution for a given dataset and mode normalization, rather than a universal ranking of importance."],"labels":["Frequency","Growth / decay","Spatial profile","Weight"]}};
-  const words = en ? copy.en : copy.zh;
-  const buttons = [...explorer.querySelectorAll('[data-mode]')];
+  const w = en
+    ? { play: '▶ Play', pause: '❚❚ Pause', m: 'Snapshots', err: 'error', k: 'wavevector k' }
+    : { play: '▶ 播放', pause: '❚❚ 暂停', m: '快照数', err: '误差', k: '波矢 k' };
+  const css = getComputedStyle(document.documentElement);
+  const token = name => css.getPropertyValue(name).trim();
+  const rgb = hex => { const h = hex.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const colors = ['--color-fig-green', '--color-fig-warm', '--color-fig-violet'].map(token);
+  const truthK = D.truth.map(t => t.k);
+  const nearest = k => truthK.reduce((b, tk, i) => (Math.abs(tk - k) < Math.abs(truthK[b] - k) ? i : b), 0);
   const ns = 'http://www.w3.org/2000/svg';
-  const shapes = explorer.querySelector('#mode-shapes');
-  function element(tag, attributes) {
-    const node = document.createElementNS(ns, tag);
-    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
-    shapes.append(node);
-    return node;
-  }
-  function curve(fn, className) {
-    const d = Array.from({length:241}, (_, i) => {
-      const x = i / 240;
-      return (i ? 'L' : 'M') + (40 + x*820).toFixed(2) + ' ' + fn(x).toFixed(2);
-    }).join(' ');
-    element('path', {d, class:className});
-  }
-  function draw(mode) {
-    shapes.replaceChildren();
-    if (mode === 0) {
-      curve(x => 75 - 32*Math.cos(x*Math.PI*4), 'ai-plot-a');
-      curve(x => 141 - 25*Math.cos(x*Math.PI*10), 'ai-plot-b');
-    } else if (mode === 1) {
-      curve(x => 180 - 18*Math.exp(2*x), 'ai-plot-a');
-      curve(x => 180 - 135*Math.exp(-3*x), 'ai-plot-b');
-    } else if (mode === 2) {
-      curve(x => 180 - 135*Math.exp(-Math.pow((x-.5)/.12,2)), 'ai-plot-a');
-      curve(x => 180 - 45*Math.pow(Math.sin(3*Math.PI*x),2), 'ai-plot-b');
-    } else {
-      [130,82,34].forEach((height,i) => {
-        element('rect', {x:150+i*240, y:185-height, width:120, height, rx:6, class:'ai-plot-bar'});
-        element('text',{x:210+i*240,y:210,'text-anchor':'middle'}).textContent=(en?'Mode ':'模态 ')+(i+1);
-      });
+  const el = (tag, attrs, parent) => {
+    const n = document.createElementNS(ns, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    parent.append(n); return n;
+  };
+  const q = s => fig.querySelector(s);
+
+  // 01 · Space–time heat map of Re ψ: positive green, negative rose.
+  const cv = q('[data-heat]'), ctx = cv.getContext('2d'), img = ctx.createImageData(D.N, D.M), scan = q('[data-scan]');
+  const pos = rgb(token('--color-fig-green')), neg = rgb(token('--color-rose')), zero = rgb(token('--color-white')), empty = rgb(token('--color-bg'));
+  function paintHeat(m) {
+    for (let n = 0; n < D.M; n++) for (let x = 0; x < D.N; x++) {
+      const i = (n * D.N + x) * 4;
+      let c = empty;
+      if (n < m) {
+        const v = Math.max(-1, Math.min(1, D.field[n][x] / 2.2)), t = Math.abs(v), end = v > 0 ? pos : neg;
+        c = zero.map((z, j) => z + (end[j] - z) * t);
+      }
+      img.data[i] = c[0]; img.data[i + 1] = c[1]; img.data[i + 2] = c[2]; img.data[i + 3] = 255;
     }
-    explorer.querySelector('#mode-axis-label').textContent = mode===3 ? '' : mode===2 ? (en?'Position →':'位置 →') : (en?'Time →':'时间 →');
-    explorer.querySelector('#mode-plot-title').textContent = words.labels[mode] + (en?' — illustrative curves':'：示意曲线');
+    ctx.putImageData(img, 0, 0);
+    scan.style.top = (m / D.M) * 100 + '%';
+    scan.style.opacity = m >= D.M ? 0 : 1;
   }
-  function select(mode) {
-    buttons.forEach(button => button.setAttribute('aria-pressed',String(Number(button.dataset.mode)===mode)));
-    explorer.querySelector('#mode-heading').textContent = words.titles[mode];
-    explorer.querySelector('#mode-description').textContent = words.texts[mode];
-    draw(mode);
-    const legends = en ? [['Slow oscillation','Fast oscillation'],['Growth','Decay'],['Localized profile','Extended profile'],['Illustrative modal coefficients']] : [['慢振荡','快振荡'],['增长','衰减'],['局域形状','扩展形状'],['模态系数的示意大小']];
-    const legend = explorer.querySelector('#mode-legend');
-    legend.replaceChildren(...legends[mode].map((text, i) => {
-      const item = document.createElement('span');
-      item.className = i ? 'ai-legend-b' : 'ai-legend-a';
-      item.textContent = text;
-      return item;
-    }));
+
+  // 02 · Eigenvalues on the unit circle; dashed rings mark the true values.
+  const C = q('[data-circle]'), cx = 110, cy = 110, rad = 82;
+  const ax = el('g', { class: 'dmd-live-axes' }, C);
+  el('line', { x1: 18, y1: cy, x2: 202, y2: cy }, ax); el('line', { x1: cx, y1: 18, x2: cx, y2: 202 }, ax);
+  el('circle', { class: 'dmd-live-unit', cx, cy, r: rad }, C);
+  el('text', { x: 204, y: cy - 6, 'text-anchor': 'end' }, ax).textContent = 'Re λ';
+  el('text', { x: cx + 6, y: 26 }, ax).textContent = 'Im λ';
+  const trails = colors.map(c => { const p = el('path', { class: 'dmd-live-trail' }, C); p.style.stroke = c; return p; });
+  D.truth.forEach(t => {
+    const a = -t.w * D.dt, r = rad * Math.exp(t.g * D.dt);
+    el('circle', { class: 'dmd-live-truth', cx: cx + r * Math.cos(a), cy: cy - r * Math.sin(a), r: 7 }, C);
+  });
+  const dots = [0, 1, 2].map(() => el('circle', { class: 'dmd-live-dot', r: 6 }, C));
+
+  // 03 · Band diagram with the true dispersion ω = −2J cos k.
+  const B = q('[data-band]'), x0 = 34, x1 = 250, y0 = 18, y1 = 188;
+  const X = k => x0 + ((k + Math.PI) / (2 * Math.PI)) * (x1 - x0), Y = om => y0 + ((2.4 - om) / 4.8) * (y1 - y0);
+  const bx = el('g', { class: 'dmd-live-axes' }, B);
+  el('path', { class: 'ax', d: `M${x0} ${y0}V${y1}H${x1}` }, bx);
+  el('line', { x1: x0, y1: Y(0), x2: x1, y2: Y(0), 'stroke-dasharray': '2 3' }, bx);
+  [['−π', -Math.PI], ['0', 0], ['π', Math.PI]].forEach(([s, k]) => { el('text', { x: X(k), y: y1 + 15, 'text-anchor': 'middle' }, bx).textContent = s; });
+  el('text', { x: x1, y: y1 + 30, 'text-anchor': 'end' }, bx).textContent = w.k;
+  el('text', { x: x0 - 6, y: Y(2) + 4, 'text-anchor': 'end' }, bx).textContent = '2J';
+  el('text', { x: x0 - 6, y: Y(-2) + 4, 'text-anchor': 'end' }, bx).textContent = '−2J';
+  el('text', { x: x0 + 6, y: y0 + 4 }, bx).textContent = 'ω';
+  let band = '';
+  for (let i = 0; i <= 120; i++) {
+    const k = -Math.PI + (i / 120) * 2 * Math.PI;
+    band += (i ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(-2 * D.J * Math.cos(k)).toFixed(1);
   }
-  buttons.forEach(button => button.addEventListener('click', () => select(Number(button.dataset.mode))));
-  select(0);
+  el('path', { class: 'dmd-live-band', d: band }, B);
+  const bdots = [0, 1, 2].map(() => el('circle', { class: 'dmd-live-dot', r: 6 }, B));
+
+  const legend = q('[data-legend]'), mLabel = q('[data-m]'), range = q('[data-range]'), play = q('[data-play]');
+  function draw(m) {
+    paintHeat(m);
+    const modes = D.steps[m];
+    modes.forEach((d, i) => {
+      const col = colors[nearest(d.k)], sz = 4 + (4 * d.amp) / modes[0].amp;
+      dots[i].setAttribute('cx', cx + rad * d.re); dots[i].setAttribute('cy', cy - rad * d.im);
+      bdots[i].setAttribute('cx', X(d.k)); bdots[i].setAttribute('cy', Y(Math.max(-2.4, Math.min(2.4, d.w))));
+      [dots[i], bdots[i]].forEach(n => { n.style.fill = col; n.setAttribute('r', sz); });
+    });
+    // Each mode's eigenvalue path from m = 4 up to now.
+    trails.forEach((tr, j) => {
+      let p = '';
+      for (let s = 4; s <= m; s++) {
+        const d = D.steps[s].find(e => nearest(e.k) === j);
+        if (d) p += (p ? 'L' : 'M') + (cx + rad * d.re).toFixed(1) + ' ' + (cy - rad * d.im).toFixed(1);
+      }
+      tr.setAttribute('d', p);
+    });
+    mLabel.textContent = `${w.m} m = ${m}`;
+    legend.innerHTML = '';
+    modes.forEach(d => {
+      const j = nearest(d.k), s = document.createElement('span');
+      s.style.setProperty('--c', colors[j]);
+      const f = (x, n) => x.toFixed(n).replace('-', '−');
+      s.textContent = `k = ${f(d.k / Math.PI, 2)}π · ω = ${f(d.w, 2)} (${w.err} ${Math.abs(d.w - D.truth[j].w).toFixed(2)})`;
+      legend.append(s);
+    });
+  }
+
+  let raf = null, last = 0;
+  function stopPlay() { cancelAnimationFrame(raf); raf = null; play.textContent = w.play; play.setAttribute('aria-pressed', 'false'); }
+  function tick(t) {
+    if (t - last > 140) {
+      last = t;
+      const m = +range.value + 1;
+      if (m > D.M) { stopPlay(); return; }
+      range.value = m; draw(m);
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  function startPlay() {
+    if (+range.value >= D.M) range.value = 4;
+    play.textContent = w.pause; play.setAttribute('aria-pressed', 'true');
+    draw(+range.value); raf = requestAnimationFrame(tick);
+  }
+  range.addEventListener('input', () => { stopPlay(); draw(+range.value); });
+  play.addEventListener('click', () => (raf ? stopPlay() : startPlay()));
+  play.textContent = w.play;
+  fig.classList.add('is-ready');
+
+  // With reduced motion the finished result stays on screen; otherwise it plays once when first seen.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    draw(+range.value);
+  } else {
+    range.value = 4; draw(4);
+    new IntersectionObserver((entries, o) => {
+      if (entries[0].isIntersecting) { o.disconnect(); if (!raf && +range.value === 4) startPlay(); }
+    }, { threshold: 0.25 }).observe(q('.dmd-live-grid'));
+  }
 })();

@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-04",
-  "baseCommit": "7e7aac0f6cec19b99974225a36436cfc736a7770",
+  "date": "2026-12-07",
+  "baseCommit": "37db160f7766b59ffdee716a59f913435e39f9c8",
   "source": "Life-Group-Web main",
   "scope": "Published website files in the repository root. Delivery documents, scripts and Git metadata are outside this manifest.",
   "files": [
@@ -26,18 +26,23 @@
     },
     {
       "path": "README.md",
-      "bytes": 4233,
-      "sha256": "e317486d8d5a10003a35a20d34a92598816d0f181b10241c04f1de60a4d0a459"
+      "bytes": 4315,
+      "sha256": "2bf8f328f2255f6e1098fc3e039a2b2ae2ead54d4088f34867c14d09ecb01858"
+    },
+    {
+      "path": "ai4s-dmd-data.js",
+      "bytes": 22890,
+      "sha256": "f5d2c60ee9889086a6f2f68394e585c71979823a2fcdf9e8aee55d59b229e578"
     },
     {
       "path": "ai4s.html",
-      "bytes": 25760,
-      "sha256": "fe6a3be1ab2a7605118655a973604782b856db9e3c6bdb7434c7b39cc790101b"
+      "bytes": 21507,
+      "sha256": "0481dde3dc35eaa94cb6c4901a730a715ad9bc8864887b033a4845fdcb48b334"
     },
     {
       "path": "ai4s.js",
-      "bytes": 4618,
-      "sha256": "b37f69d9d438842d14b831ed4a853f9c3f0de34d1f7fc2069e131f7b68e97905"
+      "bytes": 7139,
+      "sha256": "e1b0ec76b5a86abd11e5b08da66a2bd98e5710b63e52df2ad121ab2295ce08fb"
     },
     {
       "path": "apple-touch-icon.png",
@@ -46,8 +51,8 @@
     },
     {
       "path": "dmd-map.js",
-      "bytes": 3150,
-      "sha256": "0d84e719aaa050b150b1eb48ea5a659add861f318ee4ff27ecdbd5f975e77e6e"
+      "bytes": 11244,
+      "sha256": "8d979edc96ffe6758e0e63b337c9d279e5e57c9a1286f071a32caa3e59ce02f6"
     },
     {
       "path": "en/404.html",
@@ -56,8 +61,8 @@
     },
     {
       "path": "en/ai4s.html",
-      "bytes": 26819,
-      "sha256": "93a582e9ddcece74b54a1d45519be7c151d12a2baa26ba5732e6ca503c327383"
+      "bytes": 22487,
+      "sha256": "448634838f32600a66500730855e258da66d86c3d1da63b51c0dae722c6025fb"
     },
     {
       "path": "en/index.html",
@@ -506,8 +511,8 @@
     },
     {
       "path": "site.css",
-      "bytes": 129258,
-      "sha256": "011ad59ef2b4ef8cef5f625302e0374c94ebc4cd7167cf06dedfa4963daafba0"
+      "bytes": 130012,
+      "sha256": "86ea4b548ea7226767d84d4212ada1c59c83db898a7e6eacfa36fabdb983386c"
     },
     {
       "path": "site.webmanifest",
@@ -517,7 +522,7 @@
     {
       "path": "sitemap.xml",
       "bytes": 4272,
-      "sha256": "f696e4e2b2223ea6f25e70d9c2cb2f961c68015fc4b18ad98abcca569b963d7e"
+      "sha256": "8c8a407371375f5ee5da4bd40c7c0657febbe3aa48ba050fb41ee1d53dfd31de"
     },
     {
       "path": "soliton-model.js",
