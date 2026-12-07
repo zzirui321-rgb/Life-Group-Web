@@ -1,6 +1,6 @@
 {
   "date": "2026-12-07",
-  "baseCommit": "37db160f7766b59ffdee716a59f913435e39f9c8",
+  "baseCommit": "9fd748d0cd86111bed372e78aff3dd2b6ad5d335",
   "source": "Life-Group-Web main",
   "scope": "Published website files in the repository root. Delivery documents, scripts and Git metadata are outside this manifest.",
   "files": [
@@ -72,7 +72,7 @@
     {
       "path": "en/interests.html",
       "bytes": 10157,
-      "sha256": "d2d722b21977065ceeb4b56c1e51e4cd9030ad7832c6ebc811ecf17f74bf6a91"
+      "sha256": "3083c07a7a6280947473e63de56f4cbcdd5b6cc90012fd9d0dcb8a10836f2c79"
     },
     {
       "path": "en/members/chaoran-ji.html",
@@ -152,7 +152,7 @@
     {
       "path": "en/research.html",
       "bytes": 19342,
-      "sha256": "7fe9227c6b578a2291e8158edd74c641b68b93fcb3ff9b525eebe3505e9125bd"
+      "sha256": "744a5f043da5e843f1d466c1b027d0a73c298ef7e5eae80355493edd619a0a73"
     },
     {
       "path": "favicon-32.png",
@@ -166,8 +166,8 @@
     },
     {
       "path": "figures.js",
-      "bytes": 89837,
-      "sha256": "e091d6e91e41c81b4550f07b105e50bb684ccd727eb54c35dc0627aad80956eb"
+      "bytes": 90786,
+      "sha256": "d98ee893264d7911cacb361b1cf7733b0e47a96ccd070c413074526b2b1699d2"
     },
     {
       "path": "fonts/OFL-LICENSE.txt",
@@ -396,8 +396,8 @@
     },
     {
       "path": "interests.html",
-      "bytes": 9892,
-      "sha256": "f5ca579852739bfb98478422779a125f399f11f9f5bbab9c7a0070e985d4e0a2"
+      "bytes": 9886,
+      "sha256": "6a9c8d639eb739e231ad2c9eec4e439835ddb6c7c4fd728bc779a9eecb54a3a1"
     },
     {
       "path": "language.js",
@@ -501,8 +501,8 @@
     },
     {
       "path": "research.html",
-      "bytes": 17680,
-      "sha256": "c6a348c0683f3c121ca5cbf5f8af216e6add6c40f0a3a8ebaa54bd40d303a56b"
+      "bytes": 17674,
+      "sha256": "6ea6f7621176d976038d138f5c072a7a885c0190c13bcc4c84247bcc07028079"
     },
     {
       "path": "robots.txt",
@@ -511,8 +511,8 @@
     },
     {
       "path": "site.css",
-      "bytes": 130012,
-      "sha256": "86ea4b548ea7226767d84d4212ada1c59c83db898a7e6eacfa36fabdb983386c"
+      "bytes": 131515,
+      "sha256": "d6e961f9bde5c7b012debd12bdc4c31e708c18e337c6c1d892e3794ef17bc452"
     },
     {
       "path": "site.webmanifest",
@@ -522,7 +522,7 @@
     {
       "path": "sitemap.xml",
       "bytes": 4272,
-      "sha256": "8c8a407371375f5ee5da4bd40c7c0657febbe3aa48ba050fb41ee1d53dfd31de"
+      "sha256": "df3df072c4a2ee081028f876d14f656f84f639c311460c28bf1214e2d9ea17dd"
     },
     {
       "path": "soliton-model.js",

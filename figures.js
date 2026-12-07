@@ -113,6 +113,35 @@
       hide() { tip.hidden = true; },
     };
   }
+  // Concept maps: a click (or Enter) selects; hover only outlines. Counts what has been opened,
+  // marks the reading panel when it changes, and plays a short intro the first time the map is seen.
+  function mapExplorer(svg, info, total, hint, select) {
+    const seen = new Set();
+    const status = h('p', { class: 'ifig-map-status', 'aria-live': 'polite' });
+    const update = () => {
+      status.textContent = seen.size >= total
+        ? T(`${total} 个都看过了 ✓`, `All ${total} explored ✓`)
+        : `${T('已看过', 'Explored')} ${seen.size} / ${total} · ${hint}`;
+      status.classList.toggle('is-done', seen.size >= total);
+    };
+    const choose = (key, quiet) => {
+      select(key); seen.add(key); update();
+      if (quiet) return;
+      info.classList.remove('is-updated'); void info.offsetWidth; info.classList.add('is-updated');
+    };
+    const bind = (el, key) => {
+      el.addEventListener('click', () => choose(key));
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(key); } });
+    };
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const io = new IntersectionObserver((entries) => {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect(); svg.classList.add('is-intro'); setTimeout(() => svg.classList.remove('is-intro'), 3200);
+      }, { threshold: 0.5 });
+      io.observe(svg);
+    }
+    return { status, choose, bind };
+  }
   // pointer position in SVG user units
   const svgPoint = (svg, evt) => {
     const pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
@@ -582,7 +611,6 @@
     };
     mkNode(C, true); nodes.forEach((n) => mkNode(n));
     const info = h('div', { class: 'ifig-context' });
-    showReading(info, guide?.anomaly.c);
     function focusOn({ node, theme }) {
       const activeNodes = new Set(), activeThemes = new Set();
       if (node === 'c') { nodes.forEach((n) => activeNodes.add(n.id)); Object.keys(themes).forEach((t) => activeThemes.add(t)); }
@@ -592,23 +620,21 @@
       nodes.forEach((n) => { nodeEls[n.id].classList.toggle('is-on', activeNodes.has(n.id)); edgeEls[n.id].classList.toggle('is-on', activeNodes.has(n.id)); });
       nodeEls.c.classList.add('is-on');
       Object.entries(themeEls).forEach(([k, el]) => el.classList.toggle('is-on', activeThemes.has(k)));
+      [...Object.entries(nodeEls), ...Object.entries(themeEls)].forEach(([k, el]) => {
+        const picked = k === (node || theme);
+        el.classList.toggle('is-picked', picked);
+        el.setAttribute('aria-pressed', String(picked));
+      });
       showReading(info, guide?.anomaly[node || theme]);
     }
-    for (const [id, el] of Object.entries(nodeEls)) {
-      el.addEventListener('pointerenter', () => focusOn({ node: id })); el.addEventListener('focus', () => focusOn({ node: id }));
-      el.addEventListener('click', () => focusOn({ node: id }));
-      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusOn({ node: id }); } });
-    }
-    for (const [k, el] of Object.entries(themeEls)) {
-      el.addEventListener('pointerenter', () => focusOn({ theme: k })); el.addEventListener('focus', () => focusOn({ theme: k }));
-      el.addEventListener('click', () => focusOn({ theme: k }));
-      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusOn({ theme: k }); } });
-    }
-    for (const [id, el] of Object.entries(edgeEls)) {
-      el.addEventListener('pointerenter', () => focusOn({ node: id }));
-      el.addEventListener('click', () => focusOn({ node: id }));
-    }
-    const card = h('div', { class: 'ifig-card' }, svg, cx ? chips : null, info);
+    const ex = mapExplorer(svg, info, Object.keys(nodeEls).length + Object.keys(themeEls).length,
+      T('点节点或主题继续', 'click a node or theme to continue'),
+      (key) => focusOn(themes[key] ? { theme: key } : { node: key }));
+    Object.entries(nodeEls).forEach(([id, el], i) => { el.style.setProperty('--i', i); ex.bind(el, id); });
+    Object.entries(themeEls).forEach(([k, el]) => ex.bind(el, k));
+    Object.entries(edgeEls).forEach(([id, el]) => ex.bind(el, id));
+    ex.choose('c', true);
+    const card = h('div', { class: 'ifig-card' }, svg, cx ? chips : null, ex.status, info);
     fig.prepend(card);
     return card;
   }
@@ -742,32 +768,28 @@
       nodeEls[id] = g; svg.append(g);
     }
     const info = h('div', { class: 'ifig-context' });
-    showReading(info, guide?.concepts.pinem);
-    const focusOn = (kind, id) => {
-      const onN = new Set(), onL = new Set();
-      if (kind === 'node') { onN.add(id); links.forEach((l) => { if (l.a === id || l.b === id) onL.add(l.id); }); }
-      else { const l = links.find((x) => x.id === id); onL.add(id); onN.add(l.a); onN.add(l.b); }
+    nodeEls.topo = topo;
+    const focusOn = (id) => {
+      const onN = new Set(), onL = new Set(), link = links.find((x) => x.id === id);
+      if (id === 'topo') { Object.keys(nodeEls).forEach((k) => onN.add(k)); links.forEach((l) => onL.add(l.id)); }
+      else if (link) { onL.add(id); onN.add(link.a); onN.add(link.b); }
+      else { onN.add(id); links.forEach((l) => { if (l.a === id || l.b === id) onL.add(l.id); }); }
+      onN.add('topo');
       svg.classList.add('is-focus'); chips.classList.add('is-focus');
       Object.entries(nodeEls).forEach(([k, el]) => el.classList.toggle('is-on', onN.has(k)));
       Object.entries(linkEls).forEach(([k, el]) => el.classList.toggle('is-on', onL.has(k)));
       Object.entries(labelEls).forEach(([k, el]) => el.classList.toggle('is-on', onL.has(k)));
+      [...Object.entries(nodeEls), ...Object.entries(labelEls)].forEach(([k, el]) => {
+        el.classList.toggle('is-picked', k === id); el.setAttribute('aria-pressed', String(k === id));
+      });
       showReading(info, guide?.concepts[id]);
     };
-    const bind = (el, kind, id) => {
-      el.addEventListener('pointerenter', () => focusOn(kind, id)); el.addEventListener('focus', () => focusOn(kind, id));
-      el.addEventListener('click', () => { el.focus(); focusOn(kind,id); });
-      el.addEventListener('keydown', e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();focusOn(kind,id);}});
-    };
-    const selectTopo=()=>{svg.classList.remove('is-focus');showReading(info,guide?.concepts.topo);};
-    topo.addEventListener('pointerenter',selectTopo);topo.addEventListener('focus',selectTopo);topo.addEventListener('click',selectTopo);
-    topo.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectTopo();}});
-    Object.entries(nodeEls).forEach(([k, el]) => bind(el, 'node', k));
-    Object.entries(labelEls).forEach(([k, el]) => bind(el, 'link', k));
-    Object.entries(linkEls).forEach(([k, el]) => {
-      el.addEventListener('pointerenter', () => focusOn('link', k));
-      el.addEventListener('click', () => focusOn('link', k));
-    });
-    const card = h('div', { class: 'ifig-card' }, svg, cx ? chips : null, info);
+    const ex = mapExplorer(svg, info, Object.keys(nodeEls).length + links.length, T('点节点或连线继续', 'click a node or link to continue'), focusOn);
+    ['topo', 'qfel', 'pinem', 'dla'].forEach((k, i) => { nodeEls[k].style.setProperty('--i', i); ex.bind(nodeEls[k], k); });
+    Object.entries(labelEls).forEach(([k, el]) => ex.bind(el, k));
+    Object.entries(linkEls).forEach(([k, el]) => ex.bind(el, k));
+    ex.choose('pinem', true);
+    const card = h('div', { class: 'ifig-card' }, svg, cx ? chips : null, ex.status, info);
     fig.prepend(card);
     return card;
   }

@@ -3526,8 +3526,24 @@ html[lang=en] .history-row>* {
 .ifig-node, .ifig-theme { cursor: pointer; transition: opacity 0.2s ease; }
 .ifig-theme text { font-size: 16px; fill: var(--color-text-muted); }
 .ifig-svg.is-focus .ifig-node:not(.is-on),
-.ifig-svg.is-focus .ifig-theme:not(.is-on) { opacity: 1; }
-.ifig-svg.is-focus .ifig-edge:not(.is-on) { opacity: 0.22; }
+.ifig-svg.is-focus .ifig-theme:not(.is-on) { opacity: 0.38; }
+.ifig-svg.is-focus .ifig-edge:not(.is-on) { opacity: 0.15; }
+.ifig-edge { cursor: pointer; }
+/* Hover only outlines; a click selects and changes the reading below. */
+.ifig-node:hover ellipse { stroke: var(--color-rose); stroke-width: 2.5; }
+.ifig-theme:hover text { fill: var(--color-rose); }
+.ifig-edge:hover { stroke: var(--color-rose); }
+.ifig-svg.is-focus .ifig-node:hover, .ifig-svg.is-focus .ifig-theme:hover { opacity: 0.8; }
+.ifig-node.is-picked ellipse { stroke-width: 3; }
+.ifig-theme.is-picked text { text-decoration: underline; text-decoration-color: var(--color-rose); text-underline-offset: 5px; }
+.ifig-map-status { margin: 12px 0 0; font-size: 14px; color: var(--color-text-soft); }
+.ifig-map-status.is-done { color: var(--color-rose); font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .ifig-svg.is-intro .ifig-node ellipse { animation: ifig-node-hello 1.2s calc(var(--i, 0) * 0.18s) ease-in-out 2; }
+  .ifig-context.is-updated { animation: ifig-reading-in 0.5s ease-out; }
+  @keyframes ifig-node-hello { 50% { stroke: var(--color-rose); stroke-width: 4; } }
+  @keyframes ifig-reading-in { from { opacity: 0.25; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
 .ifig-svg.is-focus .ifig-node.is-on:not(.is-center) ellipse { fill: var(--color-surface); stroke: var(--color-accent); }
 .ifig-svg.is-focus .ifig-edge.is-on { stroke: var(--color-accent); }
 .ifig-svg.is-focus .ifig-theme.is-on text { fill: var(--color-ink); font-weight: 600; }
@@ -3651,7 +3667,8 @@ html[lang=en] .history-row>* {
   color: var(--color-text-muted);
   cursor: pointer;
 }
-.ifig-chips.is-focus .ifig-chip:not(.is-on) { opacity: 1; }
+.ifig-chips.is-focus .ifig-chip:not(.is-on) { opacity: 0.75; }
+.ifig-chips .ifig-chip[aria-pressed="true"] { border-color: var(--color-rose); color: var(--color-rose); }
 .ifig-chip.is-on { border-color: var(--color-accent); color: var(--color-ink); font-weight: 600; }
 
 /* concept triangle and Floquet figure */
@@ -3838,11 +3855,16 @@ img.img-cutout { background: transparent; border: 0; box-shadow: none; padding: 
 .ifig-node:focus, .ifig-theme:focus { outline:none; }
 .ifig-node:focus-visible ellipse { stroke:var(--color-focus);stroke-width:3; }
 .ifig-theme:focus-visible text { text-decoration:underline; }
-@media(min-width:1000px) {
+@media(min-width:1360px) {
   .ifig-map-layout { display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start; }
   .ifig-map-layout > .ifig-guide { margin-top:0;padding:22px; }
 }
-@media(max-width:999px) { .ifig-map-layout > .ifig-context { margin-top:24px; } }
+/* Below 1360px the map takes the full width and the reading follows it directly; the guide comes last. */
+@media(max-width:1359px) {
+  .ifig-map-layout { display:flex;flex-direction:column; }
+  .ifig-map-layout > .ifig-context { margin-top:20px; }
+  .ifig-map-layout > .ifig-guide { order:3;margin-top:24px; }
+}
 
 /* Two quiet controls, one large wave surface. */
 .ifig-soliton-simple { padding:28px; }
