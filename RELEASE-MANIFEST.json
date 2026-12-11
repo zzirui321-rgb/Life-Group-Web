@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-07",
-  "baseCommit": "9fd748d0cd86111bed372e78aff3dd2b6ad5d335",
+  "date": "2026-12-11",
+  "baseCommit": "9499f8a283b6cbff53fa237f484dd64687ded55d",
   "source": "Life-Group-Web main",
   "scope": "Published website files in the repository root. Delivery documents, scripts and Git metadata are outside this manifest.",
   "files": [
@@ -66,8 +66,8 @@
     },
     {
       "path": "en/index.html",
-      "bytes": 35903,
-      "sha256": "da21ca7b54611954bf5fb2010904b6bbfdaaab92ac25f6bf88b347a753512ec7"
+      "bytes": 35886,
+      "sha256": "290666b9a1394a28310c56fa612d2c327792afd031cacf0d00c137567c0c154d"
     },
     {
       "path": "en/interests.html",
@@ -116,8 +116,8 @@
     },
     {
       "path": "en/members/yiming-pan.html",
-      "bytes": 39049,
-      "sha256": "21553fcbc6b378032073d2e9ec083f25fd8d9b96384d5e8964a45d741544d837"
+      "bytes": 39225,
+      "sha256": "eb78ba22728dadf6e793e08fff5ae58f8181c66ea6adf0237caa064d505be203"
     },
     {
       "path": "en/members/yuheng-song.html",
@@ -146,8 +146,8 @@
     },
     {
       "path": "en/publications.html",
-      "bytes": 45103,
-      "sha256": "3bec56c38200f1d9d4c5c6a033ebd35b9381b7c6fcfa6643317e9b720e0599d0"
+      "bytes": 45564,
+      "sha256": "4035233aa471c04fbd9c3b0daed00b37bb60edfb63802840f4841583a73a1f9c"
     },
     {
       "path": "en/research.html",
@@ -391,8 +391,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 33866,
-      "sha256": "60bf5f8e5a6f366fe4c77abff30eb6a1829af8dcd51ffbcb85ad815098c6a781"
+      "bytes": 33849,
+      "sha256": "a4b1b7c523993fc06e105ec62a1b845eca82946545161332fd935ccbe92a0132"
     },
     {
       "path": "interests.html",
@@ -446,8 +446,8 @@
     },
     {
       "path": "members/yiming-pan.html",
-      "bytes": 36670,
-      "sha256": "d6a606bc55bd5a1cb5578b470a6ade26b4094e139aca1cb77073123948228cde"
+      "bytes": 36862,
+      "sha256": "f99e45892e0416b9cfbe3f0100b5f2d63a8adaea1602d39a7c7faafc04fc5cd7"
     },
     {
       "path": "members/yuheng-song.html",
@@ -491,8 +491,8 @@
     },
     {
       "path": "publications.html",
-      "bytes": 43826,
-      "sha256": "0ce8c356f209bbdb3f0be52b0ab3899fd34b2639e6d5c55d6feb9a33bdbe059f"
+      "bytes": 44309,
+      "sha256": "32b4beec8f912882f9bbb4d141da9a30bde72041e723bdce14f175fb8e4ac3ae"
     },
     {
       "path": "publications.js",
@@ -522,7 +522,7 @@
     {
       "path": "sitemap.xml",
       "bytes": 4272,
-      "sha256": "df3df072c4a2ee081028f876d14f656f84f639c311460c28bf1214e2d9ea17dd"
+      "sha256": "23e07354f8b5c2e20b811fa67db7bfb1f8fd9040e38de2797239b523e3421914"
     },
     {
       "path": "soliton-model.js",

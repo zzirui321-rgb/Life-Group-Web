@@ -1,6 +1,6 @@
 {
-  "verifiedAt": "2026-12-07T17:10:01.832Z",
-  "branch": "main",
+  "verifiedAt": "2026-12-11T18:03:30.056Z",
+  "branch": "website-fixes-20261211",
   "checks": [
     {
       "name": "website-manifest",
@@ -24,12 +24,12 @@
     {
       "name": "check-associations.cjs",
       "passed": true,
-      "output": "PASS: bilingual Jinze 2 published + 2 preprints; global associations match; Pan 54 + 20; banners linked once."
+      "output": "PASS: bilingual Jinze 2 published + 2 preprints; global associations match; Pan 55 + 19; banners linked once."
     },
     {
       "name": "check-soliton.cjs",
       "passed": true,
-      "output": "{\n  \"eventPeak\": 0.9997387049933365,\n  \"peakTime\": 9.350000000000062,\n  \"finalPeak\": 0.000006546726406460455,\n  \"stationaryError\": 1.1102230246251565e-16,\n  \"convergence\": 0.000003146024229683242,\n  \"exactError\": 0.000002769803335356258,\n  \"linearStoppedAt\": 10.725000000000277\n}"
+      "output": "{\n  \"eventPeak\": 0.9997387049933365,\n  \"peakTime\": 9.350000000000062,\n  \"finalPeak\": 0.000006546726406457559,\n  \"stationaryError\": 1.1102230246251565e-16,\n  \"convergence\": 0.000003146024229683242,\n  \"exactError\": 0.0000027698033351342133,\n  \"linearStoppedAt\": 10.725000000000277\n}"
     },
     {
       "name": "check-coherence.cjs",

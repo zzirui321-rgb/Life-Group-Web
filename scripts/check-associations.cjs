@@ -12,9 +12,9 @@ for(const prefix of ['','en/']){
  const sep=jinze.indexOf('<h3 class="subsection-title">');
  assert.equal(articles(jinze.slice(0,sep)).length,2);assert.equal(articles(jinze.slice(sep)).length,2);
  const panSep=pan.indexOf('<h3 class="subsection-title">');
- assert.equal(articles(pan.slice(0,panSep)).length,54);assert.equal(articles(pan.slice(panSep)).length,20);
- assert.match(pan,/(?:发表与接收成果|Published &amp; accepted work) · 54/);
+ assert.equal(articles(pan.slice(0,panSep)).length,55);assert.equal(articles(pan.slice(panSep)).length,19);
+ assert.match(pan,/(?:发表与接收成果|Published &amp; accepted work) · 55/);
  assert.equal(home.split('id="ai4s-home-title"').length-1,1);
  assert.equal(read(prefix+'research.html').split('id="ai4s"').length-1,1);
 }
-console.log('PASS: bilingual Jinze 2 published + 2 preprints; global associations match; Pan 54 + 20; banners linked once.');
+console.log('PASS: bilingual Jinze 2 published + 2 preprints; global associations match; Pan 55 + 19; banners linked once.');
