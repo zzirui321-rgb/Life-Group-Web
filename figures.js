@@ -217,14 +217,19 @@
     svg.append(G(1, s('text', { x: 120, y: 244, class: 'ifig-cap', 'text-anchor': 'middle', text: T('电子波包', 'electron packet') })));
     svg.append(pk);
     // 2: laser pulse
-    const pulse = pathOf(linspace(0, 1, 140).map((u) => {
-      const x = 170 + u * 140, y = 40 + u * 110, env = Math.exp(-((u - 0.45) ** 2) * 14);
-      const off = 9 * env * Math.sin(u * 22 * Math.PI);
-      return [x + off * 0.62, y - off * 0.78];
+    // one straight beam line from the laser (170,40) to the meeting point on the electron beam (340,196);
+    // the dotted path, its arrow and the moving laser packet all sit on it
+    const LS = [170, 40], LM = [340, axisY];
+    const onLaser = (t) => [LS[0] + (LM[0] - LS[0]) * t, LS[1] + (LM[1] - LS[1]) * t];
+    const LANG = Math.atan2(LM[1] - LS[1], LM[0] - LS[0]), LNX = -Math.sin(LANG), LNY = Math.cos(LANG);
+    const pulse = pathOf(linspace(0, 0.8, 140).map((t) => {
+      const [x, y] = onLaser(t), env = Math.exp(-((t / 0.8 - 0.45) ** 2) * 14);
+      const off = 9 * env * Math.sin(t / 0.8 * 22 * Math.PI);
+      return [x + off * LNX, y + off * LNY];
     }));
     svg.append(G(2,
       s('path', { d: pulse, class: 'ifig-photon' }),
-      s('line', { x1: 300, y1: 140, x2: 318, y2: 162, class: 'ifig-photon-dir', 'marker-end': 'url(#ifg-arrow)' }),
+      s('line', { x1: onLaser(0.82)[0], y1: onLaser(0.82)[1], x2: onLaser(0.92)[0], y2: onLaser(0.92)[1], class: 'ifig-photon-dir', 'marker-end': 'url(#ifg-arrow)' }),
       s('text', { x: 158, y: 30, class: 'ifig-cap', 'text-anchor': 'end', text: T('激光脉冲', 'laser pulse') })));
     const laserPacket = s('g', {class:'ifig-laser-packet'}, s('path', {d:packet(0,0,76,11,7), class:'ifig-photon'}));
     svg.append(laserPacket);
@@ -321,7 +326,8 @@
       pk.classList.toggle('is-shaped', u > MEET);
       // light: the laser packet runs into the near field and is used up there
       const la = clamp(u / MEET);
-      laserPacket.setAttribute('transform', `translate(${195 + 145 * la} ${63 + 133 * la}) rotate(42.5)`);
+      const [lx, ly] = onLaser(0.15 + 0.85 * la);
+      laserPacket.setAttribute('transform', `translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${(LANG * 180 / Math.PI).toFixed(2)})`);
       laserPacket.style.opacity = String(u <= MEET ? 1 : clamp(1 - (u - MEET) * 14));
       // near field flashes while the two overlap; brighter for stronger coupling
       const over = clamp((u - MEET + 0.03) / (LEAVE - MEET + 0.06));

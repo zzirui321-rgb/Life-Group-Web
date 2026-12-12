@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "baseCommit": "e585c6c38691917248646da1cd76aab0f19a0f46",
+  "baseCommit": "3aded63cde6d3cf99c5e575321ce8e71bca180f5",
   "source": "Life-Group-Web main",
   "scope": "Published website files in the repository root. Delivery documents, scripts and Git metadata are outside this manifest.",
   "files": [
@@ -166,8 +166,8 @@
     },
     {
       "path": "figures.js",
-      "bytes": 96084,
-      "sha256": "25c13b32f29c2a56584132f5e2d68a63d9687732d4092895f5af69fd5b7ff46f"
+      "bytes": 96632,
+      "sha256": "c68b6f41fbd433ba71933b0f8a3ee97df5a203dc212c6c5c92a8e32561a7419d"
     },
     {
       "path": "fonts/OFL-LICENSE.txt",
