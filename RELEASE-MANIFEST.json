@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "baseCommit": "fefcf011c167198aa9829bc5db1685634d500ede",
+  "baseCommit": "168698533c871e207fa961751e616a06c1258396",
   "source": "Life-Group-Web main",
   "scope": "Published website files in the repository root. Delivery documents, scripts and Git metadata are outside this manifest.",
   "files": [
@@ -156,8 +156,8 @@
     },
     {
       "path": "en/research.html",
-      "bytes": 19339,
-      "sha256": "e2f18131440c6076e3f91ccb8c0ead0751cf5b55987febcde4ebbfe6615e1e2e"
+      "bytes": 19329,
+      "sha256": "28a47cacada126f75ba2bba6eb3ec4197b1c4d51c73c2a2a7adef540653182db"
     },
     {
       "path": "favicon-32.png",
