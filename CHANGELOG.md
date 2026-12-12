@@ -1,5 +1,14 @@
 # LiFE 官网改动日志
 
+## 2026 年 12 月 12 日 · 修订补丁遗留问题
+
+- 论文页、潘义明个人页（中英文）与陈浩潘个人页中 2014–2025 年的 43 条归档论文：按 Crossref 记录核对后统一为一种格式（作者全名 → 标题 → 期刊 卷, 文章号或页码 (年份)），每条加 DOI 链接。原有的 †、* 标记与加粗作者保持不变；作者超过 10 位时保留前几位（含潘义明）并写 et al.。
+- 其中 9 条的标题与正式发表版本明显不同（多为预印本标题），已改为期刊上的标题：Rep. Prog. Phys. 88, 017601；PRB 110, 075139；PRL 130, 233801；PRL 130, 223403（原写 Photonic π-mode anomaly…，正式题目为 Floquet Gauge Anomaly Inflow and Arbitrary Fractional Charge in Periodically Driven Topological-Normal Insulator Heterostructures）；Light: Science & Applications 12, 267；Optics Express 27, 32900；PRA 99, 052107；Physics Letters A 380, 3936；APL 107, 183103。另有几条只差冠词、缩写或单复数（PRB 110, L241411；PRB 110, 085137；Appl. Phys. A 120, 403）。四条原来只写了 DOI 或文章编号的（PRL 122, 173901、PRL 122, 183204、PRA 99, 052107、Nature Communications 13, 249）补全了期刊、卷号与页码。
+- Koopman–DMD 预印本标题按 arXiv 当前版本（v3，2026.11.17）改为 Koopman dynamic mode decomposition（原为 dynamical），共 8 个页面。
+- 研究方向页：FEL 的中文改为“自由电子激光(FEL)”，英文为 free-electron lasers (FEL)；DLA 保持不变。
+- 动量带隙、Floquet 与 PINEM 边带三张交互图：除了鼠标移动，点按也能选择 k / ω 或查看数值，手机上横向拖动可以连续选择（竖向滑动仍可滚动页面）；说明文字相应加上“点按”。AI4S 页 FIG. 01 的提示改为“鼠标悬停看名字”。
+- 兴趣延伸页（中英文）只修正语法和标点，原意不变：condensed matter、gaps (ωk-gaps)、ubiquitous, associated with the quantum vacuum、去掉空引用“(2023); ]”和多余句点、equals quantum mechanics。
+
 ## 2026 年 12 月 12 日 · PRA 论文与出版信息修订
 
 - 应用 2026 年 12 月 11 日的修订补丁（提交 0a4a1e8）：新增 Physical Review A 114, 042202（2026.10.05）Quantum spectroscopy of optical near fields using low-energy free-electron Rabi oscillations in synthetic energy space（Yiming Pan, Bin Zhang, Daniel Podolsky），加在论文页 2026 年列表最前和潘义明个人页；移除预印本 arXiv:2304.12174（同一作者、同一主题，视为该文的预印本版本；arXiv 页面尚未标注期刊信息），潘义明成果数改为 55 + 19（总数 74 不变）。

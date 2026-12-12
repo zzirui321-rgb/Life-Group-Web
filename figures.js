@@ -386,8 +386,10 @@
       tip.show([[(probs[i] * 100).toFixed(1) + '%', T('概率', 'probability')], [`n = ${n > 0 ? '+' : ''}${n}`, T(`能量 E₀ ${n >= 0 ? '+' : '−'} ${Math.abs(n)}ħω`, `energy E₀ ${n >= 0 ? '+' : '−'} ${Math.abs(n)}ħω`)]], x, y);
     };
     bars.forEach(({ r, hit }, i) => {
+      // pointerdown as well, so a tap on a touch screen also shows the value
       hit.addEventListener('pointermove', (e) => show(i, e));
-      hit.addEventListener('pointerleave', () => tip.hide());
+      hit.addEventListener('pointerdown', (e) => show(i, e));
+      hit.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') tip.hide(); });
       r.addEventListener('focus', () => show(i));
       r.addEventListener('blur', () => tip.hide());
     });
@@ -525,15 +527,18 @@
       return [[`ω = ${fmt(w)}`, ''], [`Im k = ${fmt(imk, 3)}`, T('空间衰减', 'spatial decay')]];
     }
     const pick = () => (mode === 'time' ? pickK(kSel) : pickW(wSel));
-    hit.addEventListener('pointermove', (e) => {
+    const onPoint = (e) => {
       const p = svgPoint(svg, e);
       const lines = mode === 'time'
         ? pickK(Math.min(1.7, Math.max(0.3, 0.3 + (p.x - x0) / pw * 1.4)))
         : pickW(Math.min(1.7, Math.max(0.3, 1.7 - (p.y - y0) / ph * 1.4)));
       const [x, y] = localXY(tipBox, e);
       tip.show(lines, x, y);
-    });
-    hit.addEventListener('pointerleave', () => tip.hide());
+    };
+    // pointerdown as well, so a tap or drag on a touch screen also selects
+    hit.addEventListener('pointermove', onPoint);
+    hit.addEventListener('pointerdown', onPoint);
+    hit.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') tip.hide(); });
     hit.addEventListener('keydown', (e) => {
       const step = { ArrowRight: 0.02, ArrowUp: 0.02, ArrowLeft: -0.02, ArrowDown: -0.02 }[e.key];
       if (step === undefined) return;
@@ -556,7 +561,7 @@
       h('div', { class: 'ifig-controls' }, seg, sl.wrap),
       h('div', { class: 'ifig-two' }, tipBox, h('div', { class: 'ifig-plot' }, svg2)),
       legend, readout,
-      h('p', { class: 'ifig-note', text: T('耦合模近似下的示意计算（归一化单位，c = 1）。时间周期介质中波矢 k 守恒，所以选 k；空间周期介质中频率 ω 守恒，所以选 ω。在左图上移动鼠标，或聚焦后用方向键选择。', 'Coupled-mode sketch in normalized units (c = 1). In a time-periodic medium the wavevector k is conserved, so you choose k; in a space-periodic medium the frequency ω is conserved, so you choose ω. Move over the left plot, or focus it and use the arrow keys.') }));
+      h('p', { class: 'ifig-note', text: T('耦合模近似下的示意计算（归一化单位，c = 1）。时间周期介质中波矢 k 守恒，所以选 k；空间周期介质中频率 ω 守恒，所以选 ω。在左图上移动鼠标或点按，或聚焦后用方向键选择。', 'Coupled-mode sketch in normalized units (c = 1). In a time-periodic medium the wavevector k is conserved, so you choose k; in a space-periodic medium the frequency ω is conserved, so you choose ω. Move over or tap the left plot, or focus it and use the arrow keys.') }));
     fig.prepend(card);
     sl.update();
     return card;
@@ -981,13 +986,16 @@
         computeSpectrum(); drawSpectrum(); updateSummary(); pick(kSel);
       });
     };
-    hit.addEventListener('pointermove', (e) => {
+    const onPoint = (e) => {
       const p = svgPoint(svg, e);
       const lines = pick(Math.min(Math.PI, Math.max(-Math.PI, -Math.PI + (p.x - x0) / pw * 2 * Math.PI)));
       const [lx, ly] = localXY(box, e);
       tip.show(lines, lx, ly);
-    });
-    hit.addEventListener('pointerleave', () => tip.hide());
+    };
+    // pointerdown as well, so a tap or drag on a touch screen also selects
+    hit.addEventListener('pointermove', onPoint);
+    hit.addEventListener('pointerdown', onPoint);
+    hit.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') tip.hide(); });
     hit.addEventListener('keydown', (e) => {
       const step = { ArrowRight: 0.05, ArrowUp: 0.05, ArrowLeft: -0.05, ArrowDown: -0.05 }[e.key];
       if (step === undefined) return;
@@ -1044,7 +1052,7 @@
       h('span', {}, h('i', { class: 'k-zone' }), T('Floquet 布里渊区', 'Floquet zone')));
     const card = h('div', { class: 'ifig-card' }, header, h('div', { class: 'ifig-controls' }, s1.wrap, s2.wrap, demo),
       h('div', { class: 'ifig-two' }, box, h('div', { class: 'ifig-plot' }, svg2)), legend, summary, readout,
-      h('p', { class: 'ifig-note', text: T('模型：H(k,t) = E(k)σz + A cos(Ωt)σx，E(k) = Δ/2 + B(1 − cos k)，Δ = 1，B = 0.5。准能谱由截断的 Floquet 哈密顿量数值对角化得到；点的颜色表示上 / 下能带成分，深浅表示与未驱动能带的重叠。右图从下能带出发数值求解薛定谔方程。在左图上移动鼠标或用方向键选择 k。', 'Model: H(k,t) = E(k)σz + A cos(Ωt)σx with E(k) = Δ/2 + B(1 − cos k), Δ = 1, B = 0.5. Quasienergies come from numerically diagonalizing the truncated Floquet Hamiltonian; dot colour shows upper / lower-band character and opacity the overlap with the undriven bands. The right panel integrates the Schrödinger equation starting in the lower band. Move over the left plot, or use the arrow keys, to choose k.') }));
+      h('p', { class: 'ifig-note', text: T('模型：H(k,t) = E(k)σz + A cos(Ωt)σx，E(k) = Δ/2 + B(1 − cos k)，Δ = 1，B = 0.5。准能谱由截断的 Floquet 哈密顿量数值对角化得到；点的颜色表示上 / 下能带成分，深浅表示与未驱动能带的重叠。右图从下能带出发数值求解薛定谔方程。在左图上移动鼠标、点按或用方向键选择 k。', 'Model: H(k,t) = E(k)σz + A cos(Ωt)σx with E(k) = Δ/2 + B(1 − cos k), Δ = 1, B = 0.5. Quasienergies come from numerically diagonalizing the truncated Floquet Hamiltonian; dot colour shows upper / lower-band character and opacity the overlap with the undriven bands. The right panel integrates the Schrödinger equation starting in the lower band. Move over or tap the left plot, or use the arrow keys, to choose k.') }));
     fig.prepend(card);
     card.dispose = () => {
       stopSweep(); cancelAnimationFrame(raf); visibility.disconnect();

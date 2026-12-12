@@ -3477,7 +3477,7 @@ html[lang=en] .history-row>* {
 .ifig-tick { font-size: 13px; fill: var(--color-text-soft); font-variant-numeric: tabular-nums; }
 .ifig-cap { font-size: 14px; fill: var(--color-text-muted); }
 .ifig-axis-label { font-family: var(--font-serif); font-style: italic; font-size: 18px; fill: var(--color-ink); }
-.ifig-hit { fill: transparent; cursor: crosshair; }
+.ifig-hit { fill: transparent; cursor: crosshair; touch-action: pan-y; } /* horizontal drags select on touch screens; vertical swipes still scroll */
 .ifig-hit:focus { outline: none; }
 .ifig-cross { stroke: var(--color-text-soft); stroke-width: 1; stroke-dasharray: 3 3; }
 .ifig-dot { fill: var(--color-white); stroke: var(--color-fig-green); stroke-width: 2.5; }
