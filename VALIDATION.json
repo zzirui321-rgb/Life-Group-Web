@@ -1,11 +1,11 @@
 {
-  "verifiedAt": "2026-12-11T18:03:30.056Z",
-  "branch": "website-fixes-20261211",
+  "verifiedAt": "2026-12-12T10:06:45.037Z",
+  "branch": "main",
   "checks": [
     {
       "name": "website-manifest",
       "passed": true,
-      "files": 105
+      "files": 107
     },
     {
       "name": "excluded-private-and-temporary-files",
@@ -29,7 +29,7 @@
     {
       "name": "check-soliton.cjs",
       "passed": true,
-      "output": "{\n  \"eventPeak\": 0.9997387049933365,\n  \"peakTime\": 9.350000000000062,\n  \"finalPeak\": 0.000006546726406457559,\n  \"stationaryError\": 1.1102230246251565e-16,\n  \"convergence\": 0.000003146024229683242,\n  \"exactError\": 0.0000027698033351342133,\n  \"linearStoppedAt\": 10.725000000000277\n}"
+      "output": "{\n  \"eventPeak\": 0.9997387049933365,\n  \"peakTime\": 9.350000000000062,\n  \"finalPeak\": 0.000006546726406460455,\n  \"stationaryError\": 1.1102230246251565e-16,\n  \"convergence\": 0.000003146024229683242,\n  \"exactError\": 0.000002769803335356258,\n  \"linearStoppedAt\": 10.725000000000277\n}"
     },
     {
       "name": "check-coherence.cjs",

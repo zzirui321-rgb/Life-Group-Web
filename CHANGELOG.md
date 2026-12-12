@@ -1,5 +1,11 @@
 # LiFE 官网改动日志
 
+## 2026 年 12 月 12 日 · PRA 论文与出版信息修订
+
+- 应用 2026 年 12 月 11 日的修订补丁（提交 0a4a1e8）：新增 Physical Review A 114, 042202（2026.10.05）Quantum spectroscopy of optical near fields using low-energy free-electron Rabi oscillations in synthetic energy space（Yiming Pan, Bin Zhang, Daniel Podolsky），加在论文页 2026 年列表最前和潘义明个人页；移除预印本 arXiv:2304.12174（同一作者、同一主题，视为该文的预印本版本；arXiv 页面尚未标注期刊信息），潘义明成果数改为 55 + 19（总数 74 不变）。
+- 同一补丁：Nature Communications 2026 补上卷号与文章号 17, 9333；Laser & Photonics Reviews e71754 在线日期改为 2026.08.17；JPCM 2026.02.19 移回日期顺序；修正若干拼写（Krüger、responsivity、memristor crossbar、High-κ Dielectrics、Rongwei Zha、Changjun Ke）和教学理念英文句；“核对至”日期改为 2026 年 12 月 11 日。以上卷号、文章号和日期已与 Crossref 记录核对一致。
+- 中英文首页近期论文按“最新 4 篇”加入 PRA 114, 042202，移出 PRL 137, 143601（2026.09.29，论文页仍收录）；首页 2022 年 Nature Communications 引用补全为 13, 249。
+
 ## 2026 年 12 月 7 日 · 两张概念关系图的交互
 
 - 研究方向页“三类电子–光过程”与兴趣延伸页“反常与相关理论”两张关系图：改为点击（或回车）才切换下方介绍，悬停只描边，鼠标移去读介绍时不再被沿途节点改掉内容。
