@@ -225,14 +225,25 @@
     svg.append(G(2,
       s('path', { d: pulse, class: 'ifig-photon' }),
       s('line', { x1: 300, y1: 140, x2: 318, y2: 162, class: 'ifig-photon-dir', 'marker-end': 'url(#ifg-arrow)' }),
-      s('text', { x: 150, y: 34, class: 'ifig-cap', text: T('激光脉冲', 'laser pulse') })));
+      s('text', { x: 158, y: 30, class: 'ifig-cap', 'text-anchor': 'end', text: T('激光脉冲', 'laser pulse') })));
     const laserPacket = s('g', {class:'ifig-laser-packet'}, s('path', {d:packet(0,0,76,11,7), class:'ifig-photon'}));
-    laserPacket.setAttribute('transform','translate(170 40) rotate(42.5)');
     svg.append(laserPacket);
+    // near-field flash while light and electron overlap; sideband packets after the interaction
+    const nearFlash = s('ellipse', { cx: 340, cy: 204, rx: 86, ry: 30, class: 'ifig-near-flash', opacity: 0 });
+    svg.insertBefore(nearFlash, groups[3].nextSibling);
+    const SB = [-3, -2, -1, 0, 1, 2, 3];
+    const sbLayer = s('g', { class: 'ifig-sidebands', 'aria-hidden': 'true' });
+    const sbPk = SB.map((n) => {
+      const g = s('g', { class: 'ifig-sb' + (n === 0 ? ' is-zero' : n > 0 ? ' is-gain' : ' is-loss'), opacity: 0 },
+        s('path', { d: packet(0, axisY, 60, 13, 7), class: 'ifig-sb-wave' }));
+      sbLayer.append(g); return { n, g };
+    });
+    svg.insertBefore(sbLayer, pk);
     // 4: spectrometer
+    let devBars = [];
     svg.append(G(4,
       s('rect', { x: 652, y: 160, width: 76, height: 72, rx: 8, class: 'ifig-device' }),
-      ...[-2, -1, 0, 1, 2].map((k, i) => s('rect', { x: 666 + i * 10, y: 216 - [10, 22, 30, 22, 10][i], width: 6, height: [10, 22, 30, 22, 10][i], rx: 2, class: 'ifig-device-bar' })),
+      ...(devBars = [-2, -1, 0, 1, 2].map((k, i) => s('rect', { x: 666 + i * 10, y: 186, width: 6, height: 30, rx: 2, class: 'ifig-device-bar' }))),
       s('text', { x: 690, y: 254, class: 'ifig-cap', 'text-anchor': 'middle', text: T('电子能谱仪', 'spectrometer') })));
     // 5: emitted photon + detector
     const emitted = pathOf(linspace(0, 1, 120).map((u) => {
@@ -269,7 +280,6 @@
       return b;
     });
     const play = h('button', { type: 'button', class: 'ifig-play', 'aria-pressed':'false', text: T('▶ 同步发射', '▶ Launch together') });
-    stepRow.append(play);
     const desc = h('p', { class: 'ifig-desc' });
     let current = 0;
     function select(n) {
@@ -286,62 +296,110 @@
       spec.wrap.classList.toggle('is-highlight', n === 4 || n === 3);
     }
 
-    // packet animation along the beam
-    let raf = 0, running = false;
+    // ---- timeline: one pure render(u), u ∈ [0, 1]; play, pause, resume and scrub all use it ----
+    // Constant electron speed: start (x=120) → near field (340) → leaves it (400) → spectrometer (652).
+    const XS = 120, XM = 340, XL = 400, XD = 652, SPEED = 640;
+    const MEET = (XM - XS) / SPEED, LEAVE = (XL - XS) / SPEED, ARRIVE = (XD - XS) / SPEED;
+    const DUR = 6000;
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const stageAt = (u) => (u < MEET - 0.02 ? 0 : u < LEAVE + 0.04 ? 3 : u < 0.76 ? 5 : 4);
+    const phaseName = (u) => [T('出发', 'launch'), '', '', T('近场相遇', 'overlap'), T('探测', 'detection'), T('发射光子', 'emission')][stageAt(u)];
+    let u = 0, raf = 0, running = false, last = 0, arrived = false;
     const motionPref = matchMedia('(prefers-reduced-motion: reduce)');
-    function stopAnimation() {
-      cancelAnimationFrame(raf); raf=0; running=false;
-      play.textContent=T('▶ 同步发射','▶ Launch together'); play.setAttribute('aria-pressed','false');
+    const weights = () => {
+      const g = spec.g, w = SB.map((n) => besselJ(n, 2 * g) ** 2), m = Math.max(...w);
+      return { w, m, g };
+    };
+    function render(t, fromPlay) {
+      u = clamp(t);
+      const { w, m, g } = weights();
+      // electron before the split
+      const xe = XS + u * SPEED;
+      const split = u >= LEAVE;
+      pk.setAttribute('transform', `translate(${Math.min(xe, XL)} 0)`);
+      pk.style.opacity = split ? '0' : '1';
+      pk.classList.toggle('is-shaped', u > MEET);
+      // light: the laser packet runs into the near field and is used up there
+      const la = clamp(u / MEET);
+      laserPacket.setAttribute('transform', `translate(${195 + 145 * la} ${63 + 133 * la}) rotate(42.5)`);
+      laserPacket.style.opacity = String(u <= MEET ? 1 : clamp(1 - (u - MEET) * 14));
+      // near field flashes while the two overlap; brighter for stronger coupling
+      const over = clamp((u - MEET + 0.03) / (LEAVE - MEET + 0.06));
+      nearFlash.setAttribute('opacity', (Math.sin(Math.PI * over) * (0.25 + 0.5 * Math.min(1, g / 1.5))).toFixed(3));
+      // sidebands: gain (n > 0) is faster than loss, so the packets separate along the beam
+      // p runs past 1 so the slower (loss) packets also reach the spectrometer before the end
+      const p = Math.max(0, (u - LEAVE) / (ARRIVE - LEAVE));
+      sbPk.forEach(({ n, g: el }, i) => {
+        const x = XL + p * (XD - XL) + n * 30 * Math.min(p, 1);
+        const enter = clamp((x - (XD - 18)) / 26);
+        el.setAttribute('transform', `translate(${x.toFixed(1)} 0)`);
+        el.setAttribute('opacity', split ? (Math.sqrt(w[i] / m) * clamp(p * 6) * (1 - enter)).toFixed(3) : '0');
+      });
+      // spectrometer: zero-loss peak only until the electrons get there, then the measured sidebands
+      const got = clamp((u - ARRIVE + 0.02) / 0.07);
+      devBars.forEach((r, i) => {
+        const n = i - 2, before = n === 0 ? 1 : 0, after = w[n + 3] / m;
+        const hgt = 30 * (before + (after - before) * got);
+        r.setAttribute('y', (216 - hgt).toFixed(1)); r.setAttribute('height', hgt.toFixed(1));
+      });
+      groups[4].classList.toggle('is-live', got > 0);
+      // optional photon emission to the detector
+      const optical = clamp((u - 0.45) / 0.28);
+      emittedPacket.setAttribute('transform', `translate(${340 + 190 * optical} ${196 - 125 * optical}) rotate(-33.3)`);
+      emittedPacket.setAttribute('opacity', u > 0.45 && u < 0.74 ? '1' : '0');
+      const detected = u >= 0.73;
+      groups[5].classList.toggle('is-detected', detected);
+      detectorPulse.setAttribute('opacity', detected ? String(Math.max(0.2, 1 - (u - 0.73) * 3)) : '0');
+      detectorPulse.setAttribute('r', String(8 + Math.min(14, Math.max(0, u - 0.73) * 50)));
+      svg.dataset.opticalPhase = detected ? 'detected' : u > 0.45 ? 'travelling' : 'waiting';
+      // the big spectrum below replays its bars the moment the electrons reach the spectrometer
+      if (fromPlay && !arrived && u >= ARRIVE) spec.replay();
+      arrived = u >= ARRIVE;
+      const st = stageAt(u);
+      if (st !== current) select(st);
+      scrub.input.value = String(u);
+      scrubOut.textContent = phaseName(u);
+      label();
     }
+    function label() {
+      const [txt, pressed] = running ? [T('Ⅱ 暂停', 'Ⅱ Pause'), 'true']
+        : u >= 1 ? [T('↻ 再来一次', '↻ Replay'), 'false']
+        : u > 0 ? [T('▶ 继续', '▶ Resume'), 'false']
+        : [T('▶ 同步发射', '▶ Launch together'), 'false'];
+      play.textContent = txt; play.setAttribute('aria-pressed', pressed);
+    }
+    function stopAnimation() { cancelAnimationFrame(raf); raf = 0; running = false; last = 0; label(); }
     function animate() {
-      stopAnimation(); running=true;
-      emittedPacket.setAttribute('opacity','0'); detectorPulse.setAttribute('opacity','0');
-      groups[5].classList.remove('is-detected');
-      play.textContent=T('Ⅱ 暂停','Ⅱ Pause'); play.setAttribute('aria-pressed','true');
-      const t0 = performance.now(), dur = 4200;
+      if (u >= 1) render(0);
+      running = true; label();
       const tick = (now) => {
-        const u = Math.min(1, (now - t0) / dur);
-        const arrival = Math.min(1,u/0.5);
-        const x = u<=0.5 ? 120+arrival*220 : 340+Math.min(1,(u-0.5)/0.44)*330;
-        pk.setAttribute('transform', `translate(${x} 0)`);
-        laserPacket.setAttribute('transform',`translate(${170+170*arrival} ${40+156*arrival}) rotate(42.5)`);
-        laserPacket.style.opacity=String(u<=0.5 ? 1 : Math.max(0,1-(u-0.5)*8));
-        pk.classList.toggle('is-shaped', x > 340);
-        const optical=Math.max(0,Math.min(1,(u-.52)/.30));
-        emittedPacket.setAttribute('transform',`translate(${340+190*optical} ${196-125*optical}) rotate(-33.3)`);
-        emittedPacket.setAttribute('opacity',String(u>.52&&u<.84?1:0));
-        const detected=u>=.82;
-        groups[5].classList.toggle('is-detected',detected);
-        detectorPulse.setAttribute('opacity',detected?String(Math.max(.25,1-(u-.82)*3)):'0');
-        detectorPulse.setAttribute('r',String(8+Math.max(0,u-.82)*50));
-        svg.dataset.opticalPhase=detected?'detected':u>.52?'travelling':'waiting';
-        const stage = u<0.44 ? 0 : u<0.64 ? 3 : u<.87 ? 5 : 4;
-        if (stage !== current) select(stage);
-        if (u < 1) raf = requestAnimationFrame(tick);
-        else stopAnimation();
+        if (last) render(u + Math.min(now - last, 64) / DUR, true);
+        last = now;
+        if (u < 1 && running) raf = requestAnimationFrame(tick); else stopAnimation();
       };
       raf = requestAnimationFrame(tick);
     }
     play.addEventListener('click', () => {
       if (running) { stopAnimation(); return; }
-      if (motionPref.matches) {
-        pk.setAttribute('transform','translate(670 0)');
-        laserPacket.style.opacity='0';emittedPacket.setAttribute('opacity','0');
-        groups[5].classList.add('is-detected');detectorPulse.setAttribute('opacity','1');
-        svg.dataset.opticalPhase='detected';select(5);
-      }
-      else animate();
+      if (motionPref.matches) { arrived = false; render(1, true); return; }
+      animate();
     });
+    const scrub = slider({ label: T('时间', 'time'), min: 0, max: 1, step: 0.001, value: 0, format: phaseName,
+      oninput: (t) => { stopAnimation(); render(t, true); } });
+    const scrubOut = scrub.wrap.querySelector('output');
+    scrub.input.setAttribute('aria-label', T('动画时间：拖动查看每一步', 'Animation time: drag to step through'));
+    const timeline = h('div', { class: 'ifig-timeline' }, play, scrub.wrap);
 
     // PINEM spectrum
     const spec = buildPinem(cx);
-    const card = h('div', { class: 'ifig-card' }, svg, stepRow, desc, spec.wrap);
+    spec.onChange(() => render(u));
+    const card = h('div', { class: 'ifig-card' }, svg, timeline, stepRow, desc, spec.wrap);
     fig.prepend(card);
-    const onHidden = () => { if(document.hidden || motionPref.matches) stopAnimation(); };
+    const onHidden = () => { if (document.hidden || motionPref.matches) stopAnimation(); };
     document.addEventListener('visibilitychange',onHidden); motionPref.addEventListener('change',onHidden);
     const visible = new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stopAnimation();});visible.observe(fig);
     card.dispose=()=>{stopAnimation();visible.disconnect();document.removeEventListener('visibilitychange',onHidden);motionPref.removeEventListener('change',onHidden);};
-    select(0);
+    render(0);
     return card;
   }
 
@@ -369,15 +427,19 @@
       h('span', { class: 'ifig-formula', text: 'Pₙ = Jₙ²(2|g|)' }));
     const plotBox = h('div', { class: 'ifig-plot' }, svg);
     const tip = tooltip(plotBox);
-    let probs = [];
+    let probs = [], gNow = 1.2;
+    const listeners = [];
+    const target = (i) => [sy(probs[i]), Math.max(0, sy(0) - sy(probs[i]))];
     const sl = slider({
       label: T('耦合强度 |g|', 'coupling |g|'), min: 0, max: 4, step: 0.05, value: 1.2, format: (v) => v.toFixed(2),
       oninput: (g) => {
         probs = bars.map(({ n }) => besselJ(n, 2 * g) ** 2);
+        gNow = g;
         bars.forEach(({ r, n }, i) => {
-          const p = probs[i]; r.setAttribute('y', sy(p)); r.setAttribute('height', Math.max(0, sy(0) - sy(p)));
-          r.setAttribute('aria-label', `n = ${n > 0 ? '+' : ''}${n}: ${(p * 100).toFixed(1)}%`);
+          const [y, hgt] = target(i); r.setAttribute('y', y); r.setAttribute('height', hgt);
+          r.setAttribute('aria-label', `n = ${n > 0 ? '+' : ''}${n}: ${(probs[i] * 100).toFixed(1)}%`);
         });
+        listeners.forEach((fn) => fn(g));
       },
     });
     const show = (i, evt) => {
@@ -396,7 +458,19 @@
     wrap.append(head, h('div', { class: 'ifig-controls' }, sl.wrap), plotBox,
       h('p', { class: 'ifig-note', text: T('|g| 越大，电子与近场交换的光子越多，能谱展宽成一串以 ħω 为间隔的边带。示意计算，忽略能谱仪分辨率。', 'Larger |g| means more photons exchanged with the near field, spreading the spectrum into sidebands spaced by ħω. Idealized calculation; spectrometer resolution ignored.') }));
     sl.update();
-    return { wrap };
+    // grow every bar from zero, centre first, as if the counts were just recorded
+    function replay() {
+      if (reduceMotion) return;
+      bars.forEach(({ r }) => { r.style.transition = 'none'; r.setAttribute('y', sy(0)); r.setAttribute('height', 0); });
+      void svg.getBoundingClientRect();
+      bars.forEach(({ r, n }, i) => {
+        r.style.transition = `y .45s cubic-bezier(.2,.9,.3,1.25) ${Math.abs(n) * 55}ms, height .45s cubic-bezier(.2,.9,.3,1.25) ${Math.abs(n) * 55}ms`;
+        const [y, hgt] = target(i); r.setAttribute('y', y); r.setAttribute('height', hgt);
+      });
+      wrap.classList.remove('is-arriving'); void wrap.offsetWidth; wrap.classList.add('is-arriving');
+      setTimeout(() => bars.forEach(({ r }) => { r.style.transition = ''; }), 1300);
+    }
+    return { wrap, replay, get g() { return gNow; }, onChange: (fn) => listeners.push(fn) };
   }
 
   /* ======================================================================

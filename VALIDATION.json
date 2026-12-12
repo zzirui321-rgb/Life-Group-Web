@@ -1,11 +1,11 @@
 {
-  "verifiedAt": "2026-12-12T10:42:13.640Z",
+  "verifiedAt": "2026-12-12T11:00:00.952Z",
   "branch": "main",
   "checks": [
     {
       "name": "website-manifest",
       "passed": true,
-      "files": 107
+      "files": 105
     },
     {
       "name": "excluded-private-and-temporary-files",

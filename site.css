@@ -3852,6 +3852,19 @@ img.img-cutout { background: transparent; border: 0; box-shadow: none; padding: 
 .ifig-stage.is-detected .ifig-device { fill:var(--color-rose-soft);stroke:var(--color-rose);stroke-width:3; }
 .ifig-stage[data-step="5"] > .ifig-emitted { opacity:.25;stroke-dasharray:4 4; }
 .ifig-emitted-packet .ifig-emitted { stroke:var(--color-rose);stroke-width:3; }
+.ifig-near-flash { fill:var(--color-fig-warm);filter:blur(6px); }
+.ifig-sb-wave { fill:none;stroke-width:2.5; }
+.ifig-sb.is-zero .ifig-sb-wave { stroke:var(--color-fig-green); }
+.ifig-sb.is-gain .ifig-sb-wave { stroke:var(--color-fig-warm); }
+.ifig-sb.is-loss .ifig-sb-wave { stroke:var(--color-fig-violet); }
+.ifig-stage.is-live .ifig-device { stroke:var(--color-fig-green);stroke-width:2.5; }
+.ifig-timeline { display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 10px; }
+.ifig-timeline .ifig-play { margin-left:0; }
+.ifig-timeline .ifig-slider { flex:1;min-width:220px; }
+.ifig-timeline .ifig-slider input[type=range] { flex:1;width:auto; }
+.ifig-timeline .ifig-value { min-width:5.5em; }
+@keyframes ifig-arrive { from { box-shadow:0 0 0 3px var(--color-fig-green); } to { box-shadow:0 0 0 3px transparent; } }
+.ifig-sub.is-arriving { animation:ifig-arrive 1.2s ease-out; }
 .ifig-node:focus, .ifig-theme:focus { outline:none; }
 .ifig-node:focus-visible ellipse { stroke:var(--color-focus);stroke-width:3; }
 .ifig-theme:focus-visible text { text-decoration:underline; }

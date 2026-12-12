@@ -59,6 +59,8 @@
     window.addEventListener('pageshow', sync);
     image.replaceWith(svg);
     new IntersectionObserver(entries => { visible = entries[0].isIntersecting; sync(); }).observe(svg);
+    // reduced motion: hold a frame with clear sidebands (|g| ≈ 1.1) instead of the near-empty start
+    if (paused) elapsed = 3550;
     draw(); sync();
   }
   mount().catch(() => {});

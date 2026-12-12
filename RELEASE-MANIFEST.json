@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "baseCommit": "168698533c871e207fa961751e616a06c1258396",
+  "baseCommit": "e585c6c38691917248646da1cd76aab0f19a0f46",
   "source": "Life-Group-Web main",
   "scope": "Published website files in the repository root. Delivery documents, scripts and Git metadata are outside this manifest.",
   "files": [
@@ -18,11 +18,6 @@
       "path": "404.html",
       "bytes": 3692,
       "sha256": "73df98aa8bfa8015099813e6722500adcb58f12691b69a8a830bfcfbdb0101d7"
-    },
-    {
-      "path": "CHANGES.md",
-      "bytes": 1804,
-      "sha256": "dc3e95030c0fe17b019bbb72c84a6bc520c991d5a582b1b929f7ebe553f6c0b1"
     },
     {
       "path": "CNAME",
@@ -171,8 +166,8 @@
     },
     {
       "path": "figures.js",
-      "bytes": 91379,
-      "sha256": "6f82d5da5e4ef0f50044bac0e427ab7003d1561f9e7f3dbdb40dec7fd952daa7"
+      "bytes": 96084,
+      "sha256": "25c13b32f29c2a56584132f5e2d68a63d9687732d4092895f5af69fd5b7ff46f"
     },
     {
       "path": "fonts/OFL-LICENSE.txt",
@@ -196,8 +191,8 @@
     },
     {
       "path": "hero-sidebands.js",
-      "bytes": 4217,
-      "sha256": "3db42bcfe6bc601fdc7aa90caf2279b949118802738d12c0d5bd78bb45ca95fb"
+      "bytes": 4352,
+      "sha256": "1644d8a744489c4c17aa3571e7c245b9d18cbbcef709e63772da87f183bff075"
     },
     {
       "path": "icon-192.png",
@@ -410,11 +405,6 @@
       "sha256": "552225b8fcffc9ba27c666efc254f25f447ef5cc23502d50ecf0eeb0cc19eaf2"
     },
     {
-      "path": "life-group-web-fixes-2026-12-11.txt",
-      "bytes": 458364,
-      "sha256": "489979e448994af583cd8248c2dcd30ada567faa9e62fea2c081095e5322684b"
-    },
-    {
       "path": "members/chaoran-ji.html",
       "bytes": 3611,
       "sha256": "26528dad888b8582f32cf25acf2a3105a99b1a6621789a9cc2e45b5f2c06cc00"
@@ -521,8 +511,8 @@
     },
     {
       "path": "site.css",
-      "bytes": 131613,
-      "sha256": "0dcb2ecac2949ec161366c449dd0393d80edcdee9a153654485e4fd60f4323ee"
+      "bytes": 132505,
+      "sha256": "8d43737554b732d9e325d63a3eade92cf12b17220d2ab546ed06b71edbabc05e"
     },
     {
       "path": "site.webmanifest",
