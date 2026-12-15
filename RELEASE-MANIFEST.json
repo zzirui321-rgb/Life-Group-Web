@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-12",
-  "baseCommit": "3aded63cde6d3cf99c5e575321ce8e71bca180f5",
+  "date": "2026-12-15",
+  "baseCommit": "11871e6b331eaef036dd1daf3861f175bc8538d5",
   "source": "Life-Group-Web main",
   "scope": "Published website files in the repository root. Delivery documents, scripts and Git metadata are outside this manifest.",
   "files": [
@@ -66,8 +66,8 @@
     },
     {
       "path": "en/index.html",
-      "bytes": 36043,
-      "sha256": "306760492c76add65b958b2d73d4e308cd49c7cd14273518dfc13f9319105cbf"
+      "bytes": 36735,
+      "sha256": "551a370f8d72cf54379c2a891fee0ae959e58bef25023964a1d355bb02fe7af3"
     },
     {
       "path": "en/interests.html",
@@ -391,8 +391,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 34004,
-      "sha256": "b09786f89cf57991d6bda15f4359856cf5aefc2d2c7d7709cc8aab1d0b0bffd6"
+      "bytes": 34767,
+      "sha256": "df56c8eac9d263c42a1c59a4c304a1f699f43bdaac965962a56e3138cf764026"
     },
     {
       "path": "interests.html",
@@ -511,8 +511,8 @@
     },
     {
       "path": "site.css",
-      "bytes": 132505,
-      "sha256": "8d43737554b732d9e325d63a3eade92cf12b17220d2ab546ed06b71edbabc05e"
+      "bytes": 132841,
+      "sha256": "3048e9862671e85e322c275bb2b5d2fd61c94bef432fbf1cf919947b76a53c85"
     },
     {
       "path": "site.webmanifest",
@@ -522,7 +522,7 @@
     {
       "path": "sitemap.xml",
       "bytes": 4272,
-      "sha256": "1c70798adfa319e2abbb12a03bce65780745298abad14712b1df6076ece24bb7"
+      "sha256": "1ac0354d04198c7f667d10a7ff896791cc738881e59259211923895334c41cff"
     },
     {
       "path": "soliton-model.js",
