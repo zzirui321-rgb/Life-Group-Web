@@ -1499,6 +1499,20 @@ html[lang=en] .research-intro h1 {
 }
 
 /* Group film (homepage): 16:9 Bilibili player */
+#film .film-title {
+  margin: 0;
+  font-family: inherit;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 2px;
+}
+
+#film .section-heading {
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+
 .film-frame {
   aspect-ratio: 16 / 9;
   max-width: 960px;
