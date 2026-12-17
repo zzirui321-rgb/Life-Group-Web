@@ -1498,38 +1498,6 @@ html[lang=en] .research-intro h1 {
   }
 }
 
-/* Group film (homepage): 16:9 Bilibili player */
-#film .film-title {
-  margin: 0;
-  font-family: inherit;
-  font-size: clamp(18px, 2vw, 24px);
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: 2px;
-}
-
-#film .section-heading {
-  flex-wrap: wrap;
-  margin-bottom: 0;
-}
-
-.film-frame {
-  aspect-ratio: 16 / 9;
-  max-width: 960px;
-  margin: 28px auto 0;
-  overflow: hidden;
-  background: var(--color-brand-dark);
-  border-radius: 14px;
-  box-shadow: var(--shadow-card);
-}
-
-.film-frame iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
 /* Homepage "Try the physics": four links into the interactive figures */
 .try-physics {
   margin-top: 44px;
@@ -2868,6 +2836,46 @@ html[lang=en] .history-row>* {
 
 .teaching-grid p {
   margin-top: 18px;
+}
+
+/* Group film: a small 16:9 Bilibili player under the two columns */
+.group-film {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: 44px;
+}
+
+.group-film .film-title {
+  margin: 0 0 10px;
+  color: var(--color-rose);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.group-film .text-link {
+  font-size: 14px;
+}
+
+.film-frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-brand-dark);
+  border-radius: 14px;
+}
+
+.film-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .group-film { grid-template-columns: minmax(0, 400px); }
 }
 
 .bilibili-link strong {
