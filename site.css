@@ -2838,12 +2838,10 @@ html[lang=en] .history-row>* {
   margin-top: 18px;
 }
 
-/* Group film: a small 16:9 Bilibili player under the two columns */
+/* Group film: 16:9 Bilibili player under the two columns; caption above it on wide screens, below on phones */
 .group-film {
   display: grid;
-  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
-  align-items: center;
-  gap: 18px 28px;
+  gap: 18px;
   margin-top: 44px;
 }
 
@@ -2874,8 +2872,16 @@ html[lang=en] .history-row>* {
   border: 0;
 }
 
-@media (max-width: 640px) {
-  .group-film { grid-template-columns: minmax(0, 400px); }
+@media (min-width: 641px) {
+  .group-film { margin-top: 64px; }
+  .group-film > div:last-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    order: -1;
+  }
+  .group-film .film-title { margin: 0; font-size: 18px; }
 }
 
 .bilibili-link strong {
