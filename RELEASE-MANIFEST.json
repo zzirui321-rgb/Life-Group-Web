@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-17",
-  "baseCommit": "289d509cea917c9083ee1035147e8801d1546fab",
+  "date": "2026-12-25",
+  "baseCommit": "e41c20a3b0a407b99db73a3d538f9314c95814c5",
   "source": "Life-Group-Web main",
   "scope": "Published website files in the repository root. Delivery documents, scripts and Git metadata are outside this manifest.",
   "files": [
@@ -66,8 +66,8 @@
     },
     {
       "path": "en/index.html",
-      "bytes": 36595,
-      "sha256": "89974cd703d7f2561ca67a6b0e204ce9871a5f244311d1d827c6ca7d89c3710d"
+      "bytes": 36298,
+      "sha256": "35f1a22e5c95898631eefc131b342636393fc676f4ffcabc6c1b4595ce760aed"
     },
     {
       "path": "en/interests.html",
@@ -81,8 +81,8 @@
     },
     {
       "path": "en/members/chenhao-pan.html",
-      "bytes": 9236,
-      "sha256": "3e674634eee1d10210d271e0ee845718acd42a35dda69c299a4c04bc5e7a60c6"
+      "bytes": 9276,
+      "sha256": "36d0207591be8bd499376b9a21f37b3fd047c06a0d5b8ed7ad78b95849ea46d8"
     },
     {
       "path": "en/members/danni-chen.html",
@@ -106,8 +106,8 @@
     },
     {
       "path": "en/members/liang-zhang.html",
-      "bytes": 8966,
-      "sha256": "9a833a7eddf27c43dd74d7ac0140939a71a46c80ab570b383aa08f67aae53245"
+      "bytes": 9021,
+      "sha256": "317271ebfeb7932c23fae3ae3745da6c824a054de209ef75a9ceff3062d6604d"
     },
     {
       "path": "en/members/ruoyu-chen.html",
@@ -116,8 +116,8 @@
     },
     {
       "path": "en/members/yiming-pan.html",
-      "bytes": 45107,
-      "sha256": "328df90ce2c0dade820742b6f7eb3133a3e3965149a2473ccf8ae06d0aa9af19"
+      "bytes": 45233,
+      "sha256": "b6d11b9c1fd01765d4c2e4272c969be62d1d3e606ba440c6e7177e10fc4d4abb"
     },
     {
       "path": "en/members/yuheng-song.html",
@@ -146,13 +146,13 @@
     },
     {
       "path": "en/publications.html",
-      "bytes": 51438,
-      "sha256": "6c6b8ca51dca8558688710b12c74380b866be61efe22ffebcd4b902a697b3d62"
+      "bytes": 52162,
+      "sha256": "df8d5055c49c5dba4d9cb81416e5a9eedbefb7a42e5befd8eb060de7bf0f2a0f"
     },
     {
       "path": "en/research.html",
-      "bytes": 19329,
-      "sha256": "28a47cacada126f75ba2bba6eb3ec4197b1c4d51c73c2a2a7adef540653182db"
+      "bytes": 19412,
+      "sha256": "786c151c83d491b357ea961e316690f82bf6f7dc000da227a87dc175640aac16"
     },
     {
       "path": "favicon-32.png",
@@ -391,8 +391,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 34562,
-      "sha256": "469b2b177b54f9fd97edadf455d094f68bedad297aa190e8885e012bff69656a"
+      "bytes": 34306,
+      "sha256": "5127caaa4a7abdf9df347c8714fa38a42da416e4024ce2f31cf8c41791500c07"
     },
     {
       "path": "interests.html",
@@ -411,8 +411,8 @@
     },
     {
       "path": "members/chenhao-pan.html",
-      "bytes": 8867,
-      "sha256": "d5463abb871306e798fdda9480431ec872dcc0d3a673c4ab05d8143b0c3fbe98"
+      "bytes": 8908,
+      "sha256": "6316a4063393003a89098513de318b65927d4adcfb6f367a8e25f130d617a74b"
     },
     {
       "path": "members/danni-chen.html",
@@ -436,8 +436,8 @@
     },
     {
       "path": "members/liang-zhang.html",
-      "bytes": 8544,
-      "sha256": "2996e145339ee274557f6a4d9e026269b55b42d4d938ed8b25cb81189435279a"
+      "bytes": 8594,
+      "sha256": "5213eda148c824b7a5279344fd4153be39322e9678fa8c41ad0f6198929a5ba5"
     },
     {
       "path": "members/ruoyu-chen.html",
@@ -446,8 +446,8 @@
     },
     {
       "path": "members/yiming-pan.html",
-      "bytes": 42724,
-      "sha256": "4a65d3fa0a3fce9318c9dcc7a68ab5ef351f161d5ffa8d550a7c8e8c5329fae0"
+      "bytes": 42839,
+      "sha256": "1f54351ab66dd2be7d3c86b26e73b1cd54186e79b34aba42b6864d3537996777"
     },
     {
       "path": "members/yuheng-song.html",
@@ -491,8 +491,8 @@
     },
     {
       "path": "publications.html",
-      "bytes": 50163,
-      "sha256": "62dc503a255ec9645108e2a3d51da484f97f4fdf255acf418d88e4175f6d076d"
+      "bytes": 50880,
+      "sha256": "46330beaddfd5f7256a0953ae10557c079f5da2d655080d1c3e658c3ba1eb34b"
     },
     {
       "path": "publications.js",
@@ -501,8 +501,8 @@
     },
     {
       "path": "research.html",
-      "bytes": 17674,
-      "sha256": "795d451394cd0fb8b6067e72499ad936397696de034d6c93dd2253affd45e29d"
+      "bytes": 17750,
+      "sha256": "a3c8b9ec3d7a78354c9d39859b2d7668ef551d1afc20deb5a4a65aac7cd8e6c2"
     },
     {
       "path": "robots.txt",
@@ -522,7 +522,7 @@
     {
       "path": "sitemap.xml",
       "bytes": 4272,
-      "sha256": "379287d03e27c67faf70b93b0fe0cc97505110ec23e553742e2cdf47206512b1"
+      "sha256": "3c310fb8c53ac482cd77c482d20e3ee184844f6d733e225417f79fdf8176f4ee"
     },
     {
       "path": "soliton-model.js",

@@ -1,5 +1,12 @@
 # LiFE 官网改动日志
 
+## 2026 年 12 月 25 日 · 两篇 Photonics Research 接收论文
+
+- 新增 Photonics Research 接收论文 Light-induced effective attraction and bound states of ultrafast free electrons（Hao Geng, Qiaofei Pan, Jian Kang, Yiming Pan），排在 2027 年 1 月第 15 卷第 1 期，尚未在线发表、暂无 DOI。它是预印本 arXiv:2507.00869（Light-induced Pairing Instability of Ultrafast Electron Beams with Space Charge Interactions，同一作者、同一工作，正文已讨论有效吸引与自由电子束缚态）的期刊版本，预印本条目随之移除。日期暂写 2027.01（期号月份），标签“已接收 / Accepted”，标题暂链到 arXiv；作者顺序暂按预印本，待期刊页面上线后核对并补 DOI。
+- 预印本 arXiv:2607.06077（Liang Zhang, Chenhao Pan, Yiming Pan）已被 Photonics Research 接收：Breathing k-Gap Events and 'Instability on Instability' in Nonlinear Photonic Time Crystals，DOI 10.1364/PRJ.609453，2026.12.11 在期刊 Early Posting 页面上线，卷期未分配。由预印本列表移到 2026 年论文，标签“已接收 / Accepted”；张亮、陈浩潘个人页同步，二人的“发表与接收成果”分别为 3 和 4 篇，张亮页的栏名由“发表成果”改为“发表与接收成果”。研究方向页“呼吸事件”链接改到 DOI，说明文字注明已被 Photonics Research 接收。
+- 潘义明成果数改为 57 + 17（总数 74 不变），scripts/check-associations.cjs 同步。中英文首页近期论文按“最新 4 篇”加入这两篇，移出 arXiv:2610.36182（2026.10.26）和 PRA 114, 042202（2026.10.05），论文页仍收录。
+- 论文页“核对至”日期没有改：这次只核对了这两篇。
+
 ## 2026 年 12 月 17 日 · 宣传片移到“教学与科普”
 
 - 中英文首页：课题组宣传片从首屏下方移到“06 教学与科普”一栏的末尾，不再抢首屏的注意力。电脑端播放器与正文左右对齐，小标题和 B 站原片链接在上方一行；手机端播放器与正文同宽，文字在下方。
